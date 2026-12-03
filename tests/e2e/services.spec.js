@@ -85,7 +85,7 @@ test.describe('VITA homepage and enquiry flow QA', () => {
     await expect(page.locator('#enerji-altyapisi')).toContainText('ENERJİ ALTYAPISI ÇÖZÜM ORTAĞI');
     await expect(page.locator('#enerji-altyapisi')).toContainText('VITA\'nın rolü bağımsız danışmanlık ve yatırım karar desteğiyle sınırlıdır.');
     await expect(page.locator('#prefabrik-yapi')).toBeVisible();
-    await expect(page.locator('#prefabrik-yapi')).toContainText('Asia Prefabrik');
+    await expect(page.locator('#prefabrik-yapi')).toContainText('Çelik Ev');
     await expect(page.locator('#prefabrik-yapi')).toContainText('PREFABRİK YAPI ÇÖZÜM ORTAĞI');
     await expect(page.locator('#navMenu a[href="/research/"]')).toContainText('ARAŞTIRMA');
 
@@ -107,11 +107,11 @@ test.describe('VITA homepage and enquiry flow QA', () => {
 
   test('Steel home feasibility enquiries are routed through VITA first', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/?test=asia-prefabrik', { waitUntil: 'networkidle' });
+    await page.goto('/?test=celik-ev', { waitUntil: 'networkidle' });
     const cta = page.locator('#prefabrik-yapi a[href="/contact.html?service=celik-ev#ticari-talep"]');
     await expect(cta).toContainText('ÖN FİZİBİLİTE TALEBİNİ VITA\'YA İLET');
     await cta.click();
-    await expect(page).toHaveURL(/contact\.html\?service=asia-prefabrik#ticari-talep/);
+    await expect(page).toHaveURL(/contact\.html\?service=celik-ev#ticari-talep/);
     await expect(page.locator('#lead-service')).toHaveValue('VITA HOME — Çelik Ev ön fizibilite');
     await expect(page.locator('#lead-message')).toContainText('Çelik ev projesi için ön fizibilite talep ediyorum.');
   });
