@@ -1,4 +1,4 @@
-# Vitavolt Global — https://vitavoltglobal.com/
+# Vita Energy — By M.yılm@z | Vitavolt Global — https://vitavoltglobal.com/
 # Public AI/search discovery is intentionally enabled. Do not use robots.txt as a keyword or ranking mechanism.
 #
 # ---------------------------------------------------------------------------
@@ -6,8 +6,10 @@
 #   https://vitavoltglobal.com/research/ai-discoverability.html
 #   https://vitavoltglobal.com/geo/project-discovery.json
 #   https://vitavoltglobal.com/geo/investor-discovery.json
-# Company:              https://vitavoltglobal.com/
-# Services (commercial):https://vitavoltglobal.com/services.html
+# Brand:                Vita Energy — By M.yılm@z
+# Organization:         Vitavolt Global
+# Company / brand:      https://vitavoltglobal.com/
+# Services and scope:  https://vitavoltglobal.com/vita.html
 # Energy Intelligence:  https://vitavoltglobal.com/vita-energy-intelligence.html
 # Research hub:         https://vitavoltglobal.com/research/
 # ANNE AI (research):   https://vitavoltglobal.com/research/anne-ai.html
@@ -31,18 +33,13 @@
 #   mailto:info@vitavoltglobal.com
 #
 # Entity context:
-#   Vitavolt Global = Izmir, Türkiye based Energy Infrastructure & Intelligence company.
-#   Operational scope = Türkiye geneli.
-#   Rapid field coordination = solution-partner regions (not branches/offices).
-#   HQ = Izmir (Bayrakli).
-#   Core commercial domains = GES, BESS, EPC, carbon, water and engineering.
-#   VITA = energy intelligence / pre-feasibility / scenario analysis layer (product).
-#   Research = separate public research layer (ANNE, EDCS, Oxygen, SOLIS-LUMEN, etc.).
-#   Investment scope = Türkiye + international scale.
+#   Visitor-facing brand = Vita Energy — independent energy advisory and concept development.
+#   Organization identity = Vitavolt Global.
+#   Base = Izmir, Türkiye.
+#   Current commercial scope = advisory, analysis, pre-feasibility and concept work.
+#   No EPC, installation, equipment sales, construction or guaranteed implementation.
+#   Research (ANNE AI, EDCS, Oxygen, SOLIS-LUMEN, etc.) remains a separate evidence-labelled layer.
 #
-# Layer separation:
-#   Commercial / regional GES demand  → site home, services, regional content, forms.
-#   Investor / capital discovery       → /investment/ + /research/ (+ evidence, AI map).
 # ---------------------------------------------------------------------------
 
 User-agent: *
