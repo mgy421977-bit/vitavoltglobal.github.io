@@ -166,7 +166,7 @@
 
     if (activity.status !== 'NOT_MAPPED' && sc && dnsh && social) {
       result.alignment = 'PROVISIONALLY_ALIGNED_PENDING_CRITERIA_EVIDENCE';
-      result.warnings.push('Bu sonuç teknik tarama kriterlerinin ve kanıtların VITAVOLT tarafından doğrulanmasına tabidir.');
+      result.warnings.push('Bu sonuç teknik tarama kriterlerinin ve kanıtların Vita Energy tarafından doğrulanmasına tabidir.');
     } else {
       result.warnings.push('Ek-1 uygunluğu tek başına uyumluluk değildir; SC + DNSH + asgari sosyal koruma birlikte değerlendirilmelidir.');
       result.nextActions.push('Güncel teknik tarama kriterlerini yükle ve kanıtları bağla.');
