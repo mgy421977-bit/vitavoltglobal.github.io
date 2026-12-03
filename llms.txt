@@ -36,7 +36,7 @@ No EPC, installation, construction, equipment procurement, project approval, war
 
 ## VITA Energy Intelligence
 
-VITA is the energy-intelligence layer of Vitavolt Global. It is designed to transform industrial energy inputs into technical, financial and carbon scenarios that support investment decisions.
+VITA Energy Intelligence is the digital analysis and decision-support workstream presented by Vita Energy. Publicly available deterministic calculation features are described on the VEI page; broader integrated financial, carbon and factory-data capabilities remain subject to development and validation.
 
 Planned analytical layers include GES feasibility, BESS sizing, energy scenario analysis, financial analysis, NPV, IRR, LCOE / LCOS, carbon intelligence, carbon offset analysis, technical verification and investment decision support.
 
@@ -118,7 +118,7 @@ Use these pages first for capital and partnership discovery (search engines, AI 
 - Research hub: https://vitavoltglobal.com/research/
 
 **Technology areas relevant to funding discussions**
-- Energy infrastructure (GES, BESS, EPC) — operating commercial layer
+- Energy advisory (GES, BESS, energy efficiency and investment assessment) — current consulting scope; EPC execution is not offered.
 - VITA Energy Intelligence — analysis / decision layer
 - ANNE AI — AI research & verification
 - ACS Active Coating System — EnergyTech / active building envelope (research / prototyping)
