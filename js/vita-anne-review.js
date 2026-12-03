@@ -1,4 +1,4 @@
-/* Vitavolt Global — ANNE Review Layer v1
+/* Vita Energy — ANNE Review Layer v1
  * Deterministic review queue for external market-price evidence.
  * It never invents prices, never changes VITA calculations, and never auto-approves.
  */
