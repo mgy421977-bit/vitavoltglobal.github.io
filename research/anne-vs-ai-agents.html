@@ -40,7 +40,7 @@ th{color:#5eead4}
 <body>
 <main class="wrap">
 <div class="topbar">
-<p class="k" style="margin:0">Vitavolt Research · ANNE AI</p>
+<p class="k" style="margin:0">Vita Energy Research · ANNE AI</p>
 <div class="lang-switch" role="group" aria-label="Language">
 <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
 <button type="button" class="lang-btn" data-lang-btn="tr" aria-pressed="false">TR</button>
@@ -126,11 +126,11 @@ th{color:#5eead4}
       b.classList.toggle('active',active);
       b.setAttribute('aria-pressed',active?'true':'false');
     });
-    try{localStorage.setItem('vitavolt-lang',lang)}catch(e){}
+    try{localStorage.setItem('Vita Energy-lang',lang)}catch(e){}
   }
   buttons.forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang-btn'))})});
   var lang='en';
-  try{var saved=localStorage.getItem('vitavolt-lang');if(saved==='tr'||saved==='en')lang=saved}catch(e){}
+  try{var saved=localStorage.getItem('Vita Energy-lang');if(saved==='tr'||saved==='en')lang=saved}catch(e){}
   setLang(lang);
 })();
 </script>
