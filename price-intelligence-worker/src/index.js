@@ -104,7 +104,7 @@ async function fetchSource(url) {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        "user-agent": "Vitavolt-Price-Intelligence/1.0 (+https://vitavoltglobal.com/)",
+        "user-agent": "Vita Energy-Price-Intelligence/1.0 (+https://vitavoltglobal.com/)",
         "accept": "text/html,application/xhtml+xml,application/json"
       }
     });
