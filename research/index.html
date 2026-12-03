@@ -109,12 +109,12 @@ html[lang=en] div[data-lang=en],html[lang=tr] div[data-lang=tr]{display:block}
     document.querySelectorAll('[data-lang-btn]').forEach(function(b){
       b.classList.toggle('active', b.getAttribute('data-lang-btn')===lang);
     });
-    localStorage.setItem('vitavolt-research-lang', lang);
+    localStorage.setItem('Vita Energy-research-lang', lang);
   }
   document.querySelectorAll('[data-lang-btn]').forEach(function(btn){
     btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-lang-btn')); });
   });
-  setLang(localStorage.getItem('vitavolt-research-lang') || 'en');
+  setLang(localStorage.getItem('Vita Energy-research-lang') || 'en');
 })();
 </script>
 </body>
