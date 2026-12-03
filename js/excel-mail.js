@@ -188,7 +188,7 @@
         var wb = buildWorkbook(X, payload || {});
         var bytes = X.write(wb, { bookType: 'xlsx', type: 'array' });
         var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-        var filename = options.attachmentName || 'Vitavolt_On_Fizibilite.xlsx';
+        var filename = options.attachmentName || 'Vita_Energy_On_Fizibilite.xlsx';
 
         return nativeMultipartSubmit(payload || {}, blob, filename).then(function (mailResult) {
           return sendCustomerConfirmation(payload || {}).then(function (customerResult) {
