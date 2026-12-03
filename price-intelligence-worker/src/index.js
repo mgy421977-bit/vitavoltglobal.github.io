@@ -1,5 +1,5 @@
 /**
- * VITAVOLT GLOBAL — VITA Price Intelligence Gateway
+ * VITA ENERGY — VITA Price Intelligence Gateway
  * Server-side source collector. No ANNE API and no browser-side supplier fetching.
  *
  * Deploy as a Cloudflare Worker.
