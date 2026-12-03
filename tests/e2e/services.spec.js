@@ -84,6 +84,9 @@ test.describe('VITA homepage and enquiry flow QA', () => {
     await expect(page.locator('#enerji-altyapisi')).toContainText('Aden Solar');
     await expect(page.locator('#enerji-altyapisi')).toContainText('ENERJİ ALTYAPISI ÇÖZÜM ORTAĞI');
     await expect(page.locator('#enerji-altyapisi')).toContainText('VITA\'nın rolü bağımsız danışmanlık ve yatırım karar desteğiyle sınırlıdır.');
+    await expect(page.locator('#prefabrik-yapi')).toBeVisible();
+    await expect(page.locator('#prefabrik-yapi')).toContainText('Asia Prefabrik');
+    await expect(page.locator('#prefabrik-yapi')).toContainText('PREFABRİK YAPI ÇÖZÜM ORTAĞI');
     await expect(page.locator('#navMenu a[href="/research/"]')).toContainText('ARAŞTIRMA');
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
