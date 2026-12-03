@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keep the legacy domain and archive URLs, but present the new personal VITA identity.
   document.querySelectorAll('.logo .logo-text').forEach(logo => {
-    logo.innerHTML = 'VITA<span class="logo-sub">MUSTAFA GÖKHAN</span>';
+    logo.innerHTML = 'VITA ENERGY<span class="logo-sub">MUSTAFA GÖKHAN</span>';
   });
 
   const path = window.location.pathname;
