@@ -80,8 +80,10 @@ test.describe('VITA homepage and enquiry flow QA', () => {
     await expect(page.locator('body')).not.toContainText('7.160 MWh');
     await expect(page.locator('body')).not.toContainText('Anonimleştirilmiş teknik çalışma');
     await expect(page.locator('#hizmetler')).toBeVisible();
-    await expect(page.locator('body')).not.toContainText('Aden Solar');
-    await expect(page.locator('body')).not.toContainText('çözüm ortağı olarak Aden');
+    await expect(page.locator('#enerji-altyapisi')).toBeVisible();
+    await expect(page.locator('#enerji-altyapisi')).toContainText('Aden Solar');
+    await expect(page.locator('#enerji-altyapisi')).toContainText('ENERJİ ALTYAPISI ÇÖZÜM ORTAĞI');
+    await expect(page.locator('#enerji-altyapisi')).toContainText('VITA\'nın rolü bağımsız danışmanlık ve yatırım karar desteğiyle sınırlıdır.');
     await expect(page.locator('#navMenu a[href="/research/"]')).toContainText('ARAŞTIRMA');
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
