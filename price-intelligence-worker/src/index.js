@@ -1,5 +1,5 @@
 /**
- * VITAVOLT GLOBAL — VITA Price Intelligence Gateway
+ * VITA ENERGY — VITA Price Intelligence Gateway
  * Server-side source collector. No ANNE API and no browser-side supplier fetching.
  *
  * Deploy as a Cloudflare Worker.
@@ -104,7 +104,7 @@ async function fetchSource(url) {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        "user-agent": "Vitavolt-Price-Intelligence/1.0 (+https://vitavoltglobal.com/)",
+        "user-agent": "Vita Energy-Price-Intelligence/1.0 (+https://vitavoltglobal.com/)",
         "accept": "text/html,application/xhtml+xml,application/json"
       }
     });

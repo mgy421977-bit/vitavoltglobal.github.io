@@ -31,7 +31,7 @@ test.describe('VITA advisory portfolio responsive QA', () => {
       });
 
       await page.goto('/vita.html', { waitUntil: 'networkidle' });
-      await expect(page.locator('h1')).toContainText('Danışmanlık, analiz ve konsept geliştirme');
+      await expect(page.locator('h1')).toContainText('İşletmenizin enerji yatırımını');
       for (const id of ['vita-energy', 'vita-business', 'vita-home', 'vita-consulting', 'vita-concept', 'vita-intelligence']) {
         await expect(page.locator(`#${id}`)).toHaveCount(1);
         await expect(page.locator(`#${id} h2`)).toBeVisible();
@@ -67,16 +67,26 @@ test.describe('VITA advisory portfolio responsive QA', () => {
 });
 
 test.describe('VITA homepage and enquiry flow QA', () => {
-  test('homepage presents Mustafa Gökhan, VITA and the Aden Solar partner feature', async ({ page }) => {
+  test('homepage presents Vita Energy brand and independent advisory scope', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    await expect(page.locator('h1')).toContainText('Bilgiyi');
+    await expect(page.locator('h1')).toHaveText('Enerji yatırımınızda daha doğru kararlar alın.');
+    await expect(page.locator('.vita-hero')).toContainText('By M.yılm@z');
+    await expect(page.locator('.logo .logo-text')).toContainText('Vita Energy');
+    await expect(page.locator('body')).not.toContainText('7.264 kWp');
+    await expect(page.locator('body')).not.toContainText('7.160 MWh');
+    await expect(page.locator('body')).not.toContainText('Anonimleştirilmiş teknik çalışma');
     await expect(page.locator('#hizmetler')).toBeVisible();
-    await expect(page.locator('#cozum-ortaklari')).toContainText('Aden Solar');
-    await expect(page.locator('#cozum-ortaklari a[href="https://www.adensolar.com.tr/tr"]')).toHaveCount(1);
+    await expect(page.locator('#enerji-altyapisi')).toBeVisible();
+    await expect(page.locator('#enerji-altyapisi')).toContainText('Aden Solar');
+    await expect(page.locator('#enerji-altyapisi')).toContainText('ENERJİ ALTYAPISI ÇÖZÜM ORTAĞI');
+    await expect(page.locator('#enerji-altyapisi')).toContainText('VITA\'nın rolü bağımsız danışmanlık ve yatırım karar desteğiyle sınırlıdır.');
+    await expect(page.locator('#prefabrik-yapi')).toBeVisible();
+    await expect(page.locator('#prefabrik-yapi')).toContainText('Çelik Ev');
+    await expect(page.locator('#prefabrik-yapi')).toContainText('PREFABRİK YAPI ÇÖZÜM ORTAĞI');
     await expect(page.locator('#navMenu a[href="/research/"]')).toContainText('ARAŞTIRMA');
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
@@ -93,6 +103,17 @@ test.describe('VITA homepage and enquiry flow QA', () => {
     await expect(page.locator('#lead-service option')).toContainText(['VITA Energy', 'VITA Business', 'VITA Home', 'VITA Konsept']);
     await expect(page.locator('#lead-name')).toHaveAttribute('required', '');
     await expect(page.locator('#lead-email')).toHaveAttribute('required', '');
+  });
+
+  test('Steel home feasibility enquiries are routed through VITA first', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/?test=celik-ev', { waitUntil: 'networkidle' });
+    const cta = page.locator('#prefabrik-yapi a[href="/contact.html?service=celik-ev#ticari-talep"]');
+    await expect(cta).toContainText('ÖN FİZİBİLİTE TALEBİNİ VITA\'YA İLET');
+    await cta.click();
+    await expect(page).toHaveURL(/contact\.html\?service=celik-ev#ticari-talep/);
+    await expect(page.locator('#lead-service')).toHaveValue('VITA HOME — Çelik Ev ön fizibilite');
+    await expect(page.locator('#lead-message')).toContainText('Çelik ev projesi için ön fizibilite talep ediyorum.');
   });
 
   test('Research hub loads and preserves its language controls', async ({ page }) => {

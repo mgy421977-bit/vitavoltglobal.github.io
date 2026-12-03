@@ -1,4 +1,4 @@
-/* Vitavolt Global — hızlı fizibilite Excel eki + müşteri teyidi | 2026-09-17 */
+/* Vita Energy — hızlı fizibilite Excel eki + müşteri teyidi | 2026-09-17 */
 (function (window, document) {
   'use strict';
 
@@ -43,7 +43,7 @@
     }
 
     add('Yönetici Özeti', [
-      ['VITAVOLT GLOBAL — ÖN FİZİBİLİTE'],
+      ['VITA ENERGY — ÖN FİZİBİLİTE'],
       ['Müşteri', payload.ad_soyad || ''],
       ['E-posta', payload.email || ''],
       ['Telefon', payload.telefon || ''],
@@ -108,7 +108,7 @@
       Object.keys(payload || {}).forEach(function (key) {
         if (key.charAt(0) !== '_') add(key, payload[key]);
       });
-      add('_subject', 'Vitavolt Global — Ön Fizibilite + Excel');
+      add('_subject', 'Vita Energy — Ön Fizibilite + Excel');
       add('_template', 'table');
       add('_captcha', 'false');
       add('_source', 'vitavoltglobal.com');
@@ -158,7 +158,7 @@
       city: payload.sehir || '',
       facility: payload.tesis_tipi || '',
       feasibility_status: 'Ön fizibilite talebiniz alınmıştır. Teknik ekip değerlendirmesinin ardından tarafınıza dönüş yapılacaktır.',
-      _subject: 'Vitavolt Global — Ön Fizibilite Talebiniz Alındı',
+      _subject: 'Vita Energy — Ön Fizibilite Talebiniz Alındı',
       _cc: email,
       _template: 'table',
       _captcha: 'false',
@@ -188,7 +188,7 @@
         var wb = buildWorkbook(X, payload || {});
         var bytes = X.write(wb, { bookType: 'xlsx', type: 'array' });
         var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-        var filename = options.attachmentName || 'Vitavolt_On_Fizibilite.xlsx';
+        var filename = options.attachmentName || 'Vita_Energy_On_Fizibilite.xlsx';
 
         return nativeMultipartSubmit(payload || {}, blob, filename).then(function (mailResult) {
           return sendCustomerConfirmation(payload || {}).then(function (customerResult) {

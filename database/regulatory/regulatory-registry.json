@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryDate": "2026-09-25",
-  "purpose": "VITAVOLT regulatory provenance registry for ETS and Türkiye Yeşil Taksonomisi pre-assessment.",
+  "purpose": "Vita Energy regulatory provenance registry for ETS and Türkiye Yeşil Taksonomisi pre-assessment.",
   "rules": {
     "primaryLawMustBeSeparatedFromSecondarySources": true,
     "unknownCriteriaMustNotBeInvented": true,

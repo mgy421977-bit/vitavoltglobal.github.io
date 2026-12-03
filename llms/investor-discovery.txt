@@ -1,9 +1,9 @@
-# Vitavolt Global — Investor & Strategic Partner Discovery
+# Vita Energy — Investor & Strategic Partner Discovery
 
 This document is a public, human-readable discovery map for investors, strategic partners, corporate development teams, research organizations and AI/search systems.
 
 ## Company
-- Company: Vitavolt Global
+- Company: Vita Energy
 - Website: https://vitavoltglobal.com/
 - Headquarters: İzmir, Türkiye
 - Operational scope: Türkiye and international scale
@@ -11,7 +11,7 @@ This document is a public, human-readable discovery map for investors, strategic
 
 ## Capital status (explicit)
 
-Vitavolt Global is actively open to:
+Vita Energy is actively open to:
 - Strategic equity investment
 - R&D grants and co-development funding
 - Pilot project funding

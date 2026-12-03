@@ -1,85 +1,68 @@
-# Vitavolt Global
+# Vita Energy By M.yılm@z
 
-**Energy Infrastructure & Intelligence**
+**Independent Energy, Investment & Business Advisory**
 
-İzmir merkezli mühendislik ve enerji teknolojileri şirketi. Vitavolt Global; enerji altyapısının tasarımı ve proje geliştirme süreçlerinde **GES, BESS, yenilenebilir enerji EPC, enerji danışmanlığı ve karbon** odaklı çözümler sunar.
+Vita Energy is an independent advisory and concept-development brand based in İzmir, Türkiye. It helps businesses assess energy needs, compare investment alternatives, understand financing and incentive options, and make better-informed decisions.
 
-🌐 **Canlı site:** https://vitavoltglobal.com/
+🌐 **Website:** https://vitavoltglobal.com/
 
-## Ana çalışma alanları
+## Current advisory scope
 
-- ☀️ **GES (Güneş Enerji Sistemleri)** — konut, villa, ticari ve endüstriyel uygulamalar
-- 🔋 **BESS** — enerji depolama ve enerji yönetimi senaryoları
-- 🏗️ **EPC & Engineering** — enerji altyapısı, mühendislik ve proje değerlendirme
-- 🌱 **Carbon & Energy Consulting** — enerji ve karbon odaklı analizler
-- 💧 **Water / Energy Integration** — proje kapsamına göre enerji ve su yönetimi değerlendirmeleri
+- **Energy assessment:** Review of electricity consumption, energy costs and business requirements.
+- **GES & BESS pre-assessment:** Preliminary technical and economic review of solar, storage and hybrid alternatives.
+- **Offer and risk review:** Independent comparison of technical proposals, assumptions, missing data and project risks.
+- **Investment and finance analysis:** Preliminary review of investment economics, grants, incentives, loans and leasing options.
+- **Business development:** Opportunity assessment and decision roadmaps for industrial businesses.
+- **Concept development:** Early-stage framing of products, technologies and energy-aware living concepts.
+
+## Typical client deliverables
+
+Depending on the agreed scope, a project may produce:
+- A needs and data assessment
+- A technical alternatives comparison
+- A preliminary feasibility note
+- A list of assumptions, risks and missing information
+- A grant / incentive / financing eligibility pre-screen
+- A decision brief and prioritized next-step roadmap
+
+All deliverables and fees are agreed in writing before work begins. Savings, investment returns and payback periods are not guaranteed; they depend on verified project data, assumptions and market conditions.
 
 ## VITA Energy Intelligence
 
-**VITA**, enerji verisini ön fizibilite ve yatırım kararlarına dönüştürmek üzere geliştirilen Energy Intelligence katmanıdır.
+VITA Energy Intelligence is a technology and decision-support workstream exploring how energy and project data can support preliminary assessment and investment decisions.
 
-Mevcut web akışında **VITA Quick Feasibility** ile çatı/arazi ve tüketim verilerinden GES üretimi, öz tüketim, CO₂ ve temel BESS ön değerlendirmesi yapılır.
+Existing working capabilities, research prototypes and planned development are described separately. A research or roadmap item must not be interpreted as a commercially validated capability.
 
-Hedeflenen mimari:
+## ANNE AI
 
-**DATA → VITA ENGINE → ANALYSIS → VERIFICATION → FINANCE → DECISION**
+ANNE AI is an independent research project exploring cognitive architecture, orchestration, memory, verification and controlled agency. Its research scope is distinguished from currently operational VITA capabilities.
 
-BESS sonuçları, tüketim profili bulunmadığında ön boyutlandırma olarak ele alınır; daha ayrıntılı yük verisi geldiğinde değerlendirme derinleştirilir.
+## Research and publications
 
-## ANNE
+The website includes research notes, technical explainers and articles on energy, investment, sustainability, water management and emerging technologies. Research concepts and prototypes are not represented as commercially proven products unless supporting evidence is published.
 
-**ANNE**, VITA ekosistemindeki teknik doğrulama, veri kalitesi, mevzuat, finans ve raporlama gibi uzmanlıkların orkestrasyonunu destekleyen araştırma ve karar destek katmanıdır.
+## Service limitations
 
-ANNE'nin araştırma/ürün kapsamı ile bugün çalışan VITA özellikleri birbirinden ayrı tutulur.
+Vita Energy currently provides independent advisory, analysis, preliminary assessment and concept-development services. It does **not** offer EPC contracting, installation, construction, equipment sales, project warranties or guaranteed implementation. If implementation is required, the client contracts separately with a service provider of their choice. No partner or installer is represented without current written authorization.
 
-## Bölgesel saha organizasyonu
+## Main website sections
 
-Vitavolt Global'in merkezi **İzmir**'dedir.
-
-**Kuşadası, Çeşme, Alaçatı, Marmaris ve Bodrum** gibi bölgelerde saha hizmetleri, ilgili bölgelerdeki **çözüm ortaklarımız ve operasyon uygunluğuna göre** organize edilir. Bu bölgelerde bulunmak, sabit ofis veya garantili SLA anlamına gelmez.
-
-Türkiye genelindeki projelerde saha ve uygulama organizasyonu proje kapsamına ve bölgesel operasyon durumuna göre planlanır.
-
-## Teknik yayın ve araştırma
-
-Web sitesinde:
-
-- **Research** — araştırma ve teknoloji çalışmaları
-- **Teknik Çalışmalar** — vaka ve teknik içerikler
-- **Blog** — enerji, yatırım, karbon ve teknoloji içerikleri
-
-yayınlanmaktadır.
-
-## Proje değerlendirme yaklaşımı
-
-Her proje; kapsamı, teknik koşulları, tüketim verisi ve ihtiyaçları doğrultusunda proje bazında değerlendirilir.
-
-VITA'nın ilk çıktıları ön fizibilite niteliğindedir. Gerekli durumlarda ilave teknik uzmanlık veya dış uzman görüşü proje bazında ayrıca değerlendirilir.
-
-## Site yapısı
-
-Öne çıkan sayfalar:
-
-- [Ana Sayfa](https://vitavoltglobal.com/)
-- [Yenilenebilir Enerji](https://vitavoltglobal.com/services.html)
+- [Home](https://vitavoltglobal.com/)
+- [Advisory services](https://vitavoltglobal.com/services.html)
+- [VITA services](https://vitavoltglobal.com/vita.html)
 - [VITA Energy Intelligence](https://vitavoltglobal.com/vita-energy-intelligence.html)
 - [Research](https://vitavoltglobal.com/research/)
-- [Teknik Çalışmalar](https://vitavoltglobal.com/vaka-calismalari.html)
 - [Blog](https://vitavoltglobal.com/blog/)
-- [Kurumsal](https://vitavoltglobal.com/about.html)
-- [İletişim](https://vitavoltglobal.com/contact.html)
+- [About](https://vitavoltglobal.com/about.html)
+- [Contact](https://vitavoltglobal.com/contact.html)
 
-## İletişim
+## Contact
 
-**Vitavolt Global**  
-Bayraklı / İzmir, Türkiye
-
-- Web: https://vitavoltglobal.com/
-- E-posta: info@vitavoltglobal.com
-- Telefon: +90 545 441 19 77
+**Vita Energy By M.yılm@z**  
+İzmir, Türkiye  
+Website: https://vitavoltglobal.com/  
+Email: info@vitavoltglobal.com
 
 ---
 
-> **Real Energy Infrastructure → Energy Data → Intelligence → Verified Investment Decision.**
-
-*Bu README, canlı web sitesindeki mevcut konumlandırma ve hizmet kapsamıyla uyumlu olacak şekilde tutulur. Gerçek proje, kapasite, müşteri veya performans verileri doğrulanabilir kaynaklarıyla ayrıca yayınlanmalıdır.*
+*This README describes the current advisory model. It should be updated when service scope or validated capabilities materially change.*

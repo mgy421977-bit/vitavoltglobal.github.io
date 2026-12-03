@@ -1,4 +1,4 @@
-/* Vitavolt Global — VITA Engine sizing extension | 2026-09-25-v6 */
+/* Vita Energy — VITA Engine sizing extension | 2026-09-25-v6 */
 (function (window) {
   'use strict';
   function num(v, fb) { var x = Number(v); return Number.isFinite(x) ? x : (fb || 0); }

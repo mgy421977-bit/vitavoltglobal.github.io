@@ -1,38 +1,33 @@
 {
   "schemaVersion": "1.2",
-  "updated": "2026-09-18",
+  "updated": "2026-12-03",
   "entity": {
-    "name": "Vitavolt Global",
-    "type": "Energy Infrastructure & Intelligence company",
+    "name": "Vita Energy",
+    "alternateName": "Vita Energy By M.yılm@z",
+    "organization": "Vita Energy",
+    "type": "Independent energy advisory and concept-development brand",
     "url": "https://vitavoltglobal.com/",
     "location": "İzmir, Türkiye",
-    "scope": "Türkiye geneli",
+    "scope": "Remote advisory across Türkiye; in-person work only by separate agreement",
     "sourcePolicy": "Public pages and repositories are the source of truth. Unsupported claims must not be inferred."
   },
   "localCommercialDiscovery": {
-    "priority": "Residential GES / Mesken GES",
+    "priority": "Industrial energy advisory and investment assessment",
     "secondaryPriorities": [
-      "Industrial GES",
-      "BESS",
-      "Carbon / Energy Consulting"
-    ],
-    "serviceArea": [
-      "Kuşadası",
-      "Çeşme",
-      "Alaçatı",
-      "Marmaris",
-      "Bodrum"
+      "GES preliminary feasibility",
+      "BESS and hybrid energy assessment",
+      "Energy efficiency and consumption analysis",
+      "Grants, incentives and financing assessment",
+      "VITA Home concept advisory"
     ],
     "base": "İzmir, Türkiye",
-    "positioning": "Residential solar PV pre-feasibility and engineering for homes, villas and detached residences; industrial energy and carbon consulting follow as secondary commercial services.",
+    "positioning": "Independent advisory, analysis, preliminary assessment and concept development. No EPC delivery, installation, construction, equipment sales or guaranteed implementation.",
     "serviceAreaPages": [
-      "https://vitavoltglobal.com/mesken-ges.html",
-      "https://vitavoltglobal.com/kusadasi-ges.html",
-      "https://vitavoltglobal.com/cesme-gunes-enerjisi.html",
-      "https://vitavoltglobal.com/marmaris-ges.html",
-      "https://vitavoltglobal.com/bodrum-ges.html"
+      "https://vitavoltglobal.com/vita.html",
+      "https://vitavoltglobal.com/vita-energy-intelligence.html",
+      "https://vitavoltglobal.com/contact.html"
     ],
-    "importantConstraint": "These pages represent service areas, not local offices. Field scheduling depends on partner availability and operational conditions."
+    "importantConstraint": "Do not describe city landing pages as branch offices or claim local field execution. Any implementation is separately contracted by the client with a provider of their choice."
   },
   "projects": [
     {
@@ -48,7 +43,7 @@
         "BESS sizing"
       ],
       "technicalApproach": "Inputs and assumptions are evaluated through the VITA workflow; detailed capability and validation depend on the relevant public page.",
-      "currentDevelopmentStatus": "Product / analysis layer; scope varies by project.",
+      "currentDevelopmentStatus": "Advisory and analysis layer; public calculation features and development roadmap are explicitly separated",
       "applications": [
         "GES",
         "BESS",
@@ -56,7 +51,7 @@
         "energy cost scenarios"
       ],
       "scalability": "TBD / Validation Required",
-      "evidenceValidationStatus": "Public technical portfolio and methodology pages; portfolio evidence is summarized at /vaka-calismalari.html and /investment/evidence.html; no unsupported accuracy claim.",
+      "evidenceValidationStatus": "Current public page describes the available calculation core and its limits; do not infer validated NPV, IRR, carbon-offset or end-to-end factory capabilities.",
       "researchStatus": "Ongoing product and intelligence development",
       "fundingStatus": "Not publicly specified",
       "partnershipOpportunity": "Strategic technology, energy and industrial partnerships",
@@ -182,7 +177,7 @@
         "/izmir-karbon-danismanligi.html"
       ],
       "portfolioHierarchy": {
-        "parent": "VITAVOLT CLIMATE TECH",
+        "parent": "Vita Energy CLIMATE TECH",
         "subprojects": [
           {
             "name": "Oxygen Production Facility",
@@ -246,10 +241,45 @@
     "https://vitavoltglobal.com/llms.txt"
   ],
   "technologyPortfolioArchitecture": [
-    {"layer":"Energy Infrastructure","entities":["GES","BESS","Industrial EPC"],"status":"Operating / commercial engineering"},
-    {"layer":"Energy Intelligence","entities":["VITA Energy Intelligence"],"status":"Product / development"},
-    {"layer":"Climate Technology","entities":["Oxygen ClimateTech","Oxygen Production Facility"],"status":"Research / development"},
-    {"layer":"Energy Technology","entities":["SOLIS-LUMEN","PV module research"],"status":"Research / modelling"},
-    {"layer":"AI & Advanced Systems","entities":["ANNE AI","EDCS"],"status":"Research / development"}
+    {
+      "layer": "Energy Infrastructure",
+      "entities": [
+        "GES",
+        "BESS",
+        "Industrial EPC"
+      ],
+      "status": "Operating / commercial engineering"
+    },
+    {
+      "layer": "Energy Intelligence",
+      "entities": [
+        "VITA Energy Intelligence"
+      ],
+      "status": "Product / development"
+    },
+    {
+      "layer": "Climate Technology",
+      "entities": [
+        "Oxygen ClimateTech",
+        "Oxygen Production Facility"
+      ],
+      "status": "Research / development"
+    },
+    {
+      "layer": "Energy Technology",
+      "entities": [
+        "SOLIS-LUMEN",
+        "PV module research"
+      ],
+      "status": "Research / modelling"
+    },
+    {
+      "layer": "AI & Advanced Systems",
+      "entities": [
+        "ANNE AI",
+        "EDCS"
+      ],
+      "status": "Research / development"
+    }
   ]
 }

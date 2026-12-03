@@ -1,4 +1,4 @@
-/* Vitavolt Global — MITOS CORE | build 2026-09-17-mitos-v4.1
+/* Vita Energy — MITOS CORE | build 2026-09-17-mitos-v4.1
  * Role: research / complete / validate INPUTS for VITA Engine.
  * Does NOT compute engineering values. VITA is the sole math authority.
  * Solar climate layer: 81 Turkish provinces, PVGIS v5.2 reference values.

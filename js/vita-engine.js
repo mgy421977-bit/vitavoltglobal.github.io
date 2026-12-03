@@ -1,4 +1,4 @@
-/* Vitavolt Global — VITA Engine Offline Pre-Feasibility Core | build 2026-09-25-v4.2-bess-water-bom */
+/* Vita Energy — VITA Engine Offline Pre-Feasibility Core | build 2026-09-25-v4.2-bess-water-bom */
 (function (window) {
   'use strict';
   var ENGINE_VERSION = '4.0.0', BUILD = '2026-09-17-v4-unified', DB_VERSION = '1.9';

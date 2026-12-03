@@ -1,4 +1,4 @@
-/* Vitavolt Global — VITA Price Intelligence v1
+/* Vita Energy — VITA Price Intelligence v1
  * Purpose: keep market-price research independent from VITA engineering calculations.
  * No price is invented. Research results become PRICE_RECORDs and require review before BOM application.
  */

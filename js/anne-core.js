@@ -1,4 +1,4 @@
-/* Vitavolt Global — ANNE CORE | build 2026-09-19-anne-v5-1-inv
+/* Vita Energy — ANNE CORE | build 2026-09-19-anne-v5-1-inv
  * Path: connect → analyze → task MITOS → VITA deterministic calc → ANNE test → human
  * ANNE does not recompute engineering. VITA is sole math authority.
  */

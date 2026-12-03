@@ -1,5 +1,5 @@
 /**
- * Vitavolt Global — VITA Engine Pre-Feasibility Core v1 (UI adapter)
+ * Vita Energy — VITA Engine Pre-Feasibility Core v1 (UI adapter)
  * Authoritative math lives in vita-engine.js (VitaEngine).
  * This module only exposes a stable VitavoltCalculator API for the homepage form.
  * Coefficients are DATABASE / ASSUMPTION — not "AI verification scores".

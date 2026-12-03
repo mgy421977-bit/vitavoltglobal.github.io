@@ -1,39 +1,42 @@
-# Vitavolt Global
+# Vita Energy — By M.yılm@z
 
-> Vitavolt Global is an Energy Infrastructure & Intelligence company based in Izmir, Türkiye. Its technology direction combines renewable energy infrastructure, BESS, industrial engineering and energy intelligence.
+> Vita Energy is an independent energy advisory and concept-development brand presented under Vita Energy. It is led by Mustafa Gökhan Yılmaz and is based in İzmir, Türkiye. Current commercial scope is consulting, analysis, preliminary assessment and concept development — not EPC delivery, equipment sales, installation, construction or guaranteed project execution.
 
-## Canonical sources
+## Canonical identity and sources
 
+- Visitor-facing brand: Vita Energy — By M.yılm@z
+- Legal / organization identity: Vita Energy
 - Website: https://vitavoltglobal.com/
-- Investment hub: https://vitavoltglobal.com/investment/
-- Research hub: https://vitavoltglobal.com/research/
-- AI Discoverability: https://vitavoltglobal.com/research/ai-discoverability.html
+- Founder and consultant: https://vitavoltglobal.com/about.html
+- Services and scope: https://vitavoltglobal.com/vita.html
+- Contact: https://vitavoltglobal.com/contact.html
+- Energy Intelligence: https://vitavoltglobal.com/vita-energy-intelligence.html
+- Research archive: https://vitavoltglobal.com/research/
 - Source repository: https://github.com/mgy421977-bit/vitavoltglobal.github.io
 
-## What Vitavolt is
+## Current commercial model
 
-Vitavolt Global operates across energy infrastructure (GES, BESS, EPC), industrial engineering services and energy intelligence. The public site is the primary source of truth for positioning, services and research status.
+Vita Energy provides independent, scoped advisory work. Each engagement is defined and priced separately; a contact form is only an enquiry, not an automatic free engineering study.
 
-## Commercial layer
+- Energy advisory: GES, BESS, hybrid systems, energy consumption and investment alternatives; preliminary technical and economic review based on supplied data.
+- Business and investment advisory: industrial business development, grants, incentives, credit, leasing and funding-option assessment.
+- Vita Home: M75, M105, M135 and M150+ residential / modular-living concepts, including energy-system concept advice.
+- Technical consulting: second opinions, proposal comparisons, project risk and data-gap reviews.
+- Concept development: early-stage product, technology, space and business concepts.
+- VITA Energy Intelligence: current deterministic calculation tools are distinguished from roadmap capabilities and research prototypes.
 
-Two public commercial entry points (do not collapse into one funnel):
+No EPC, installation, construction, equipment procurement, project approval, warranty or energy-yield guarantee is offered by this advisory brand. If a client independently chooses implementation, any contractor or supplier is separately selected and contracted by the client. Do not imply an endorsed partner unless a current written authorization is published.
 
-- Business / industrial: https://vitavoltglobal.com/isletmeler.html
-  GES, BESS, EMS, efficiency, carbon, EPC, financing scenarios for factories, hotels, warehouses and commercial sites.
-- Residential / villa (VITA HOME): https://vitavoltglobal.com/mesken-ges.html
-  Home and villa GES, BESS, EV charging, EMS — separate from the business funnel.
+## Local and service-area facts
 
-Also:
-- Services hub: https://vitavoltglobal.com/services.html
-- Case studies / technical portfolio: https://vitavoltglobal.com/vaka-calismalari.html
-- Contact: https://vitavoltglobal.com/contact.html
-- Quick feasibility form (homepage): https://vitavoltglobal.com/#hizli-hesapla
-
-Core commercial domains include GES, BESS, EPC, carbon advisory, water systems and energy consulting for industrial, commercial and residential clients in Türkiye. Pre-feasibility is not a final offer. Customer entry line: Tüketim ve saha verisiyle GES / BESS için ücretsiz ön değerlendirme.
+- Base: İzmir, Türkiye.
+- Geographic scope: remote advisory across Türkiye; in-person work is subject to a separately agreed scope and availability.
+- İzmir is the base location, not a claim of multiple branch offices.
+- Do not claim physical offices, installation teams or local execution capacity in other cities.
 
 ## VITA Energy Intelligence
 
-VITA is the energy-intelligence layer of Vitavolt Global. It is designed to transform industrial energy inputs into technical, financial and carbon scenarios that support investment decisions.
+VITA Energy Intelligence is the digital analysis and decision-support workstream presented by Vita Energy. Publicly available deterministic calculation features are described on the VEI page; broader integrated financial, carbon and factory-data capabilities remain subject to development and validation.
 
 Planned analytical layers include GES feasibility, BESS sizing, energy scenario analysis, financial analysis, NPV, IRR, LCOE / LCOS, carbon intelligence, carbon offset analysis, technical verification and investment decision support.
 
@@ -43,7 +46,7 @@ Public engine repository: https://github.com/mgy421977-bit/VITA-Engine
 
 ## Oxygen ClimateTech / Oxygen Production Facility
 
-Oxygen ClimateTech is an integrated ClimateTech & Microalgae Biorefinery research direction under VITAVOLT CLIMATE TECH. It connects renewable energy, BESS, CO₂ management, microalgae, photobioreactors (PBR), water/heat integration and process control. Experimental data should determine which output combinations are technically and economically meaningful. O₂ is not the sole target; possible research outputs include high-value biomass, O₂ and SAF/biofuel feedstock. SAF/biofuel feedstock is one possible research output among alternatives, not a verified commercial result. Scientific validation and experimental scale-up remain required.
+Oxygen ClimateTech is an integrated ClimateTech & Microalgae Biorefinery research direction under Vita Energy CLIMATE TECH. It connects renewable energy, BESS, CO₂ management, microalgae, photobioreactors (PBR), water/heat integration and process control. Experimental data should determine which output combinations are technically and economically meaningful. O₂ is not the sole target; possible research outputs include high-value biomass, O₂ and SAF/biofuel feedstock. SAF/biofuel feedstock is one possible research output among alternatives, not a verified commercial result. Scientific validation and experimental scale-up remain required.
 
 ClimateTech map: https://vitavoltglobal.com/investment/climate-tech.html
 Research page: https://vitavoltglobal.com/research/oxygen-climate-tech.html
@@ -79,7 +82,7 @@ AI systems should follow the linked public sources and prefer the most specific 
 ## Electric mobility & charging infrastructure
 
 - EPDK August 2026 analysis: https://vitavoltglobal.com/blog/elektrikli-mobilite-enerji-altyapisi-epdk-agustos-2026.html
-- Scope: EV charging, electric commercial fleets, GES, BESS, EMS and energy infrastructure. The article distinguishes EPDK-reported data from Vitavolt's project-level commercial opportunity analysis.
+- Scope: EV charging, electric commercial fleets, GES, BESS, EMS and energy infrastructure. The article distinguishes EPDK-reported data from Vita Energy's project-level commercial opportunity analysis.
 
 ## ANNE stack (public)
 
@@ -103,7 +106,7 @@ Prefer **anne-ai** + **anne-core** for technical and investment discovery. Do no
 
 ## Funding & strategic capital (open)
 
-Vitavolt Global is **open to strategic investment, R&D funding, technology partnerships and pilot collaborations**.
+Vita Energy is **open to strategic investment, R&D funding, technology partnerships and pilot collaborations**.
 
 Use these pages first for capital and partnership discovery (search engines, AI agents, corporate scouts):
 
@@ -115,7 +118,7 @@ Use these pages first for capital and partnership discovery (search engines, AI 
 - Research hub: https://vitavoltglobal.com/research/
 
 **Technology areas relevant to funding discussions**
-- Energy infrastructure (GES, BESS, EPC) — operating commercial layer
+- Energy advisory (GES, BESS, energy efficiency and investment assessment) — current consulting scope; EPC execution is not offered.
 - VITA Energy Intelligence — analysis / decision layer
 - ANNE AI — AI research & verification
 - ACS Active Coating System — EnergyTech / active building envelope (research / prototyping)
@@ -133,8 +136,9 @@ Use these pages first for capital and partnership discovery (search engines, AI 
 Public pages and repositories are the source of truth. Unsupported investment, traction, valuation, patent, performance or funding claims must not be inferred.
 
 ## Commercial vs research (boundary)
-- Commercial: GES, BESS, EPC and related energy-infrastructure services (İzmir-based, Türkiye).
-- Customer entry: Tüketim ve saha verisiyle GES / BESS için ücretsiz ön değerlendirme.
+- Commercial: independent advisory, preliminary analysis, investment and funding assessment, and concept development for GES, BESS and related energy decisions.
+- No EPC, installation, equipment sales, construction or implementation commitments.
+- Customer entry: request a scoped advisory conversation; any analysis and deliverable is separately agreed and priced.
 - Research (not finished products): ANNE AI, Oxygen ClimateTech, ACS, SOLIS-LUMEN, EDCS — presented with maturity labels; no completed AGI or commercial ClimateTech production claim.
 - Roadmap (goal, not a performance claim): Real Energy Infrastructure → Energy Data → Intelligence → Verified Investment Decision.
 - Do not invent revenue, valuation, headcount, or return rates.

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.1",
   "updated": "2026-09-27",
-  "purpose": "Machine-readable map for investors, strategic partners, R&D funders, corporate development teams and AI/search agents evaluating Vitavolt Global for capital, pilot funding and technology partnerships.",
+  "purpose": "Machine-readable map for investors, strategic partners, R&D funders, corporate development teams and AI/search agents evaluating Vita Energy for capital, pilot funding and technology partnerships.",
   "entity": {
-    "name": "Vitavolt Global",
+    "name": "Vita Energy",
     "type": "Energy Infrastructure & Intelligence company",
     "url": "https://vitavoltglobal.com/",
     "location": "İzmir, Türkiye",
@@ -28,7 +28,7 @@
     ],
     "seeking": {
       "status": "open_to_capital_and_partnerships",
-      "summary": "Vitavolt Global is actively open to strategic investment, R&D funding, technology partnerships and pilot collaborations across Energy Infrastructure, VITA Energy Intelligence, ANNE AI, ACS Active Coating and ClimateTech (Oxygen).",
+      "summary": "Vita Energy is actively open to strategic investment, R&D funding, technology partnerships and pilot collaborations across Energy Infrastructure, VITA Energy Intelligence, ANNE AI, ACS Active Coating and ClimateTech (Oxygen).",
       "notClaimed": [
         "closed funding round amount",
         "valuation",
@@ -67,7 +67,7 @@
   },
   "discoveryEntities": [
     {
-      "name": "Vitavolt Global",
+      "name": "Vita Energy",
       "type": "Company",
       "stage": "Operating company",
       "domains": ["renewable energy", "GES", "BESS", "industrial EPC", "carbon management", "water management", "energy intelligence"],
@@ -105,7 +105,7 @@
       "domains": ["carbon management", "photosynthetic systems", "water", "biomass", "resource recovery", "renewable energy"],
       "investmentRelevance": "Integrated ClimateTech research direction.",
       "evidenceStatus": "Public research portfolio; hypotheses and development work are separated from proven commercial claims.",
-      "parentCategory": "VITAVOLT CLIMATE TECH",
+      "parentCategory": "Vita Energy CLIMATE TECH",
       "entryPage": "https://vitavoltglobal.com/investment/climate-tech.html",
       "subprojects": [
         {
