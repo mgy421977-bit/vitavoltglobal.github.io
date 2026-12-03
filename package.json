@@ -2,7 +2,7 @@
   "name": "vitavoltglobal-static-site",
   "private": true,
   "version": "1.0.0",
-  "description": "Browser QA for the Vitavolt Global static website",
+  "description": "Browser QA for the Vita Energy static website",
   "scripts": {
     "test:e2e": "playwright test"
   },
