@@ -100,12 +100,13 @@ test.describe('VITA homepage and enquiry flow QA', () => {
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/research/', { waitUntil: 'networkidle' });
-    await expect(page.locator('h1')).toContainText('Vitavolt Research');
-    await expect(page.locator('#research-to-products')).toBeVisible();
-    await expect(page.locator('#research-to-products')).toContainText('ANNE AI');
+    await expect(page.locator('h1')).toContainText('VITA Research & Innovation');
+    await expect(page.locator('.grid .card')).toHaveCount(8);
+    await expect(page.locator('p[data-lang="en"]').first()).toBeVisible();
     await page.locator('[data-lang-btn="tr"]').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
-    await expect(page.locator('#bridge-title')).toBeVisible();
+    await expect(page.locator('p[data-lang="tr"]').first()).toBeVisible();
+    await expect(page.locator('p[data-lang="en"]').first()).toBeHidden();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     expect(overflow, 'Research page should not overflow horizontally on mobile').toBe(false);
     expect(errors, 'Research page should not emit uncaught JavaScript errors').toEqual([]);
