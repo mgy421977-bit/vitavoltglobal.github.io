@@ -1,4 +1,4 @@
-/* Vitavolt Global — VITA Offer Renderer | data + photo template layer */
+/* Vita Energy — VITA Offer Renderer | data + photo template layer */
 (function(window){
   'use strict';
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);});}
