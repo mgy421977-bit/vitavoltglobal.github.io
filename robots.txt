@@ -1,4 +1,4 @@
-# Vita Energy — By M.yılm@z | Vitavolt Global — https://vitavoltglobal.com/
+# Vita Energy — By M.yılm@z | Vita Energy — https://vitavoltglobal.com/
 # Public AI/search discovery is intentionally enabled. Do not use robots.txt as a keyword or ranking mechanism.
 #
 # ---------------------------------------------------------------------------
@@ -7,7 +7,7 @@
 #   https://vitavoltglobal.com/geo/project-discovery.json
 #   https://vitavoltglobal.com/geo/investor-discovery.json
 # Brand:                Vita Energy — By M.yılm@z
-# Organization:         Vitavolt Global
+# Organization:         Vita Energy
 # Company / brand:      https://vitavoltglobal.com/
 # Services and scope:  https://vitavoltglobal.com/vita.html
 # Energy Intelligence:  https://vitavoltglobal.com/vita-energy-intelligence.html
@@ -34,7 +34,7 @@
 #
 # Entity context:
 #   Visitor-facing brand = Vita Energy — independent energy advisory and concept development.
-#   Organization identity = Vitavolt Global.
+#   Organization identity = Vita Energy.
 #   Base = Izmir, Türkiye.
 #   Current commercial scope = advisory, analysis, pre-feasibility and concept work.
 #   No EPC, installation, equipment sales, construction or guaranteed implementation.
