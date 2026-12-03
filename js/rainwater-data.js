@@ -1,4 +1,4 @@
-/* Vitavolt Global — Rainwater province data layer | 2026-09-17 */
+/* Vita Energy — Rainwater province data layer | 2026-09-17 */
 (function (window) {
   'use strict';
   var SOURCE = 'Temel, Asikoglu & Alp (2025), Atmosphere 16(10), 1177; Appendix A; MGM station records';
