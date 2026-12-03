@@ -75,7 +75,7 @@ test.describe('VITA homepage and enquiry flow QA', () => {
 
     await expect(page.locator('h1')).toHaveText('Enerji yatırımınızda daha doğru kararlar alın.');
     await expect(page.locator('.vita-hero')).toContainText('By M.yılm@z');
-    await expect(page.locator('.logo .logo-text')).toContainText('VITA ENERGY');
+    await expect(page.locator('.logo .logo-text')).toContainText('Vita Energy');
     await expect(page.locator('body')).not.toContainText('7.264 kWp');
     await expect(page.locator('body')).not.toContainText('7.160 MWh');
     await expect(page.locator('body')).not.toContainText('Anonimleştirilmiş teknik çalışma');
