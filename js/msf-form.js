@@ -1,4 +1,4 @@
-/* Vitavolt Global — Multi-step feasibility form (Vanilla JS, no jQuery) */
+/* Vita Energy — Multi-step feasibility form (Vanilla JS, no jQuery) */
 (function () {
   'use strict';
 
