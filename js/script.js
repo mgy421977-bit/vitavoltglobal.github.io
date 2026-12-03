@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="/contact.html" class="nav-link">İLETİŞİM</a>`;
   }
 
-  // Keep Vitavolt Global and its domain; present VITA Energy as the visitor-facing brand.
+  // Keep Vita Energy and its domain; present VITA Energy as the visitor-facing brand.
   document.querySelectorAll('.logo .logo-text').forEach(logo => {
     logo.innerHTML = 'Vita Energy<span class="logo-sub">By M.yılm@z</span>';
   });
