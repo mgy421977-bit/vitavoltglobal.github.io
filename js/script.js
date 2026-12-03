@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (header) window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 50), { passive: true });
 
   const navMenu = document.querySelector('.nav-menu');
-  if (navMenu && navMenu.id === 'navMenu') {
+  if (navMenu) {
     navMenu.innerHTML = `
       <a href="/" class="nav-link">ANA SAYFA</a>
       <a href="/vita.html" class="nav-link">VITA HİZMETLERİ</a>
