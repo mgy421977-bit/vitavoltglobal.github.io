@@ -1,4 +1,4 @@
-/* Vitavolt Global — VITA Regulatory Pre-Assessment Layer | 2026-09-25 */
+/* Vita Energy — VITA Regulatory Pre-Assessment Layer | 2026-09-25 */
 (function (window) {
   'use strict';
 
