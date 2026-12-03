@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="google-site-verification" content="1D5sMwbZpjcK5cGHV18pFPNqGqis-X7pSCm_Iw9ku-o" />
-<title>Gri Su Geri Kazanım ROI | İzmir Debi & Tasarruf Hesabı | Vitavolt</title>
+<title>Gri Su Geri Kazanım ROI | İzmir Debi & Tasarruf Hesabı | Vita Energy</title>
 <meta name="description" content="Gri su geri kazanım ROI: debi, yıllık m³/ton tasarruf, TL ve amortisman ön hesabı. İzmir endüstriyel gri su yönetimi." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="keywords" content="gri su ROI, İzmir gri su geri kazanım, su tasarrufu hesaplama, amortisman, endüstriyel gri su" />
@@ -63,7 +63,7 @@
 <a href="mailto:info@vitavoltglobal.com" class="top-bar-item"><i class="fas fa-envelope"></i><span>info@vitavoltglobal.com</span></a>
 </div></div></div></div>
 <nav class="navbar"><div class="container"><div class="navbar-content">
-<a href="/" class="logo"><span class="logo-text">VITAVOLT<span class="logo-sub">GLOBAL</span></span></a>
+<a href="/" class="logo"><span class="logo-text">Vita Energy</span></a>
 <div class="nav-menu" id="navMenu">
 <a href="/" class="nav-link">ANA SAYFA</a>
 <a href="about.html" class="nav-link">HAKKIMIZDA</a>
@@ -185,9 +185,9 @@
       function done(ok){ btn.disabled=false; btn.textContent='ROI Hesapla ve Talebi Gönder';
         if(statusEl){ statusEl.textContent=ok?'Talebiniz info@vitavoltglobal.com adresine iletildi. Teşekkür e-postası adresinize gönderildi.':'Gönderim başarısız. +90 545 441 19 77'; statusEl.style.color=ok?'#4ade80':'#f87171'; } }
       if(window.VitavoltForms && VitavoltForms.submitPayload){
-        VitavoltForms.submitPayload(payload,{ formName:'gri_roi', subject:'Vitavolt — Gri su ROI ('+ad+')', autoresponse:VitavoltForms.buildAutoresponse(ad) }).then(function(r){ done(r&&r.ok); });
+        VitavoltForms.submitPayload(payload,{ formName:'gri_roi', subject:'Vita Energy — Gri su ROI ('+ad+')', autoresponse:VitavoltForms.buildAutoresponse(ad) }).then(function(r){ done(r&&r.ok); });
       } else {
-        payload._subject='Vitavolt — Gri su ROI ('+ad+')'; payload._template='table'; payload._captcha='false'; payload._replyto=email;
+        payload._subject='Vita Energy — Gri su ROI ('+ad+')'; payload._template='table'; payload._captcha='false'; payload._replyto=email;
         payload._autoresponse='Sayın '+ad+',\n\nFirmamıza göstermiş olduğunuz ilgi için teşekkür ederiz.\n\nİlgili birimlerimiz teklifinizi hazırlamaya başlamış olup en kısa sürede tarafınızı bilgilendireceğiz.\n\nHer türlü sorunuz için 0545 441 19 77 telefon numarasını arayabilirsiniz.\n\nSaygılarımızı sunar, bol güneşli günler dileriz.\n\nVitavolt Mühendislik Ekibi';
         fetch('https://formsubmit.co/ajax/info@vitavoltglobal.com',{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(payload) }).then(function(res){ done(res.ok); }).catch(function(){ done(false); });
       }
