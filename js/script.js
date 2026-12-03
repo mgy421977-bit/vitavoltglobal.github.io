@@ -1,5 +1,5 @@
 // ================================================================
-// VITA — Site navigation and shared interactions
+// VITA Energy — Site navigation and shared interactions
 // ================================================================
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('.header');
@@ -9,17 +9,17 @@ document.addEventListener('DOMContentLoaded', () => {
   if (navMenu) {
     navMenu.innerHTML = `
       <a href="/" class="nav-link">ANA SAYFA</a>
-      <a href="/vita.html" class="nav-link">VITA HİZMETLERİ</a>
-      <a href="/vita.html#vita-home" class="nav-link">VITA HOME</a>
-      <a href="/vita-energy-intelligence.html" class="nav-link">VITA INTELLIGENCE</a>
+      <a href="/vita.html" class="nav-link">VITA ENERGY</a>
+      <a href="/vita.html#vita-home" class="nav-link">ENERJİLİ YAŞAM</a>
+      <a href="/vita-energy-intelligence.html" class="nav-link">ENERGY INTELLIGENCE</a>
       <a href="/research/" class="nav-link">ARAŞTIRMA</a>
       <a href="/about.html" class="nav-link">HAKKIMDA</a>
       <a href="/contact.html" class="nav-link">İLETİŞİM</a>`;
   }
 
-  // Keep the legacy domain and archive URLs, but present the new personal VITA identity.
+  // Keep Vitavolt Global and its domain; present VITA Energy as the visitor-facing brand.
   document.querySelectorAll('.logo .logo-text').forEach(logo => {
-    logo.innerHTML = 'VITA ENERGY<span class="logo-sub">MUSTAFA GÖKHAN</span>';
+    logo.innerHTML = 'VITA ENERGY<span class="logo-sub">BY MGYILM@Z</span>';
   });
 
   const path = window.location.pathname;
