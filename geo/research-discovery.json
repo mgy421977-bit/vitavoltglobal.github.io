@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.1",
   "updated": "2026-12-03",
-  "purpose": "Machine-readable research portfolio discovery map for Vitavolt Global.",
+  "purpose": "Machine-readable research portfolio discovery map for Vita Energy.",
   "sourcePolicy": "Use linked public research pages and repositories as the source of truth. Do not infer commercial performance, patents, funding, valuation, deployment or scientific validation beyond published evidence.",
   "company": {
     "name": "Vita Research",
     "curator": "Mustafa Gökhan Yılmaz",
     "commercialBrand": "Vita Energy",
-    "organization": "Vitavolt Global",
+    "organization": "Vita Energy",
     "url": "https://vitavoltglobal.com/",
     "researchHub": "https://vitavoltglobal.com/research/",
     "sourceRepository": "https://github.com/mgy421977-bit/vitavoltglobal.github.io",
