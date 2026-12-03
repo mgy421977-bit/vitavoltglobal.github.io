@@ -1,11 +1,11 @@
 # Vita Energy — By M.yılm@z
 
-> Vita Energy is an independent energy advisory and concept-development brand presented under Vitavolt Global. It is led by Mustafa Gökhan Yılmaz and is based in İzmir, Türkiye. Current commercial scope is consulting, analysis, preliminary assessment and concept development — not EPC delivery, equipment sales, installation, construction or guaranteed project execution.
+> Vita Energy is an independent energy advisory and concept-development brand presented under Vita Energy. It is led by Mustafa Gökhan Yılmaz and is based in İzmir, Türkiye. Current commercial scope is consulting, analysis, preliminary assessment and concept development — not EPC delivery, equipment sales, installation, construction or guaranteed project execution.
 
 ## Canonical identity and sources
 
 - Visitor-facing brand: Vita Energy — By M.yılm@z
-- Legal / organization identity: Vitavolt Global
+- Legal / organization identity: Vita Energy
 - Website: https://vitavoltglobal.com/
 - Founder and consultant: https://vitavoltglobal.com/about.html
 - Services and scope: https://vitavoltglobal.com/vita.html
@@ -106,7 +106,7 @@ Prefer **anne-ai** + **anne-core** for technical and investment discovery. Do no
 
 ## Funding & strategic capital (open)
 
-Vitavolt Global is **open to strategic investment, R&D funding, technology partnerships and pilot collaborations**.
+Vita Energy is **open to strategic investment, R&D funding, technology partnerships and pilot collaborations**.
 
 Use these pages first for capital and partnership discovery (search engines, AI agents, corporate scouts):
 
