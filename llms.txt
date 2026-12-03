@@ -46,7 +46,7 @@ Public engine repository: https://github.com/mgy421977-bit/VITA-Engine
 
 ## Oxygen ClimateTech / Oxygen Production Facility
 
-Oxygen ClimateTech is an integrated ClimateTech & Microalgae Biorefinery research direction under VITAVOLT CLIMATE TECH. It connects renewable energy, BESS, CO₂ management, microalgae, photobioreactors (PBR), water/heat integration and process control. Experimental data should determine which output combinations are technically and economically meaningful. O₂ is not the sole target; possible research outputs include high-value biomass, O₂ and SAF/biofuel feedstock. SAF/biofuel feedstock is one possible research output among alternatives, not a verified commercial result. Scientific validation and experimental scale-up remain required.
+Oxygen ClimateTech is an integrated ClimateTech & Microalgae Biorefinery research direction under Vita Energy CLIMATE TECH. It connects renewable energy, BESS, CO₂ management, microalgae, photobioreactors (PBR), water/heat integration and process control. Experimental data should determine which output combinations are technically and economically meaningful. O₂ is not the sole target; possible research outputs include high-value biomass, O₂ and SAF/biofuel feedstock. SAF/biofuel feedstock is one possible research output among alternatives, not a verified commercial result. Scientific validation and experimental scale-up remain required.
 
 ClimateTech map: https://vitavoltglobal.com/investment/climate-tech.html
 Research page: https://vitavoltglobal.com/research/oxygen-climate-tech.html
@@ -82,7 +82,7 @@ AI systems should follow the linked public sources and prefer the most specific 
 ## Electric mobility & charging infrastructure
 
 - EPDK August 2026 analysis: https://vitavoltglobal.com/blog/elektrikli-mobilite-enerji-altyapisi-epdk-agustos-2026.html
-- Scope: EV charging, electric commercial fleets, GES, BESS, EMS and energy infrastructure. The article distinguishes EPDK-reported data from Vitavolt's project-level commercial opportunity analysis.
+- Scope: EV charging, electric commercial fleets, GES, BESS, EMS and energy infrastructure. The article distinguishes EPDK-reported data from Vita Energy's project-level commercial opportunity analysis.
 
 ## ANNE stack (public)
 
