@@ -1,8 +1,8 @@
-# Vitavolt Global
+# Vita Energy
 
 **Energy Infrastructure & Intelligence**
 
-İzmir merkezli mühendislik ve enerji teknolojileri şirketi. Vitavolt Global; enerji altyapısının tasarımı ve proje geliştirme süreçlerinde **GES, BESS, yenilenebilir enerji EPC, enerji danışmanlığı ve karbon** odaklı çözümler sunar.
+İzmir merkezli mühendislik ve enerji teknolojileri şirketi. Vita Energy; enerji altyapısının tasarımı ve proje geliştirme süreçlerinde **GES, BESS, yenilenebilir enerji EPC, enerji danışmanlığı ve karbon** odaklı çözümler sunar.
 
 🌐 **Canlı site:** https://vitavoltglobal.com/
 
@@ -34,7 +34,7 @@ ANNE'nin araştırma/ürün kapsamı ile bugün çalışan VITA özellikleri bir
 
 ## Bölgesel saha organizasyonu
 
-Vitavolt Global'in merkezi **İzmir**'dedir.
+Vita Energy'in merkezi **İzmir**'dedir.
 
 **Kuşadası, Çeşme, Alaçatı, Marmaris ve Bodrum** gibi bölgelerde saha hizmetleri, ilgili bölgelerdeki **çözüm ortaklarımız ve operasyon uygunluğuna göre** organize edilir. Bu bölgelerde bulunmak, sabit ofis veya garantili SLA anlamına gelmez.
 
@@ -71,7 +71,7 @@ VITA'nın ilk çıktıları ön fizibilite niteliğindedir. Gerekli durumlarda i
 
 ## İletişim
 
-**Vitavolt Global**  
+**Vita Energy**  
 Bayraklı / İzmir, Türkiye
 
 - Web: https://vitavoltglobal.com/
