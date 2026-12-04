@@ -1,5 +1,6 @@
 // ================================================================
-// VITA ENERGY — Site navigation and shared interactions
+// VITA ENERGY with Mgyılm@z — Site navigation and shared interactions
+// Domain unchanged: vitavoltglobal.com
 // ================================================================
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('.header');
@@ -16,9 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="/contact.html" class="nav-link">İLETİŞİM</a>`;
   }
 
-  // Legacy domain; public identity is Vita Energy / Mustafa Gökhan.
+  // Domain unchanged (vitavoltglobal.com). Public brand: Vita Energy with Mgyılm@z.
   document.querySelectorAll('.logo .logo-text').forEach(logo => {
-    logo.innerHTML = 'VITA ENERGY<span class="logo-sub">MUSTAFA GÖKHAN</span>';
+    logo.innerHTML = 'VITA ENERGY<span class="logo-sub">with Mgyılm@z</span>';
   });
 
   const path = window.location.pathname;
