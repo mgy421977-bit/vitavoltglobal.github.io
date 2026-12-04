@@ -1,5 +1,5 @@
 // ================================================================
-// VITA — Site navigation and shared interactions
+// VITA ENERGY — Site navigation and shared interactions
 // ================================================================
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('.header');
@@ -12,12 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="/vita.html" class="nav-link">VITA HİZMETLERİ</a>
       <a href="/vita.html#vita-home" class="nav-link">VITA HOME</a>
       <a href="/vita-energy-intelligence.html" class="nav-link">VITA INTELLIGENCE</a>
-      <a href="/research/" class="nav-link">ARAŞTIRMA</a>
       <a href="/about.html" class="nav-link">HAKKIMDA</a>
       <a href="/contact.html" class="nav-link">İLETİŞİM</a>`;
   }
 
-  // Keep the legacy domain and archive URLs, but present the new personal VITA identity.
+  // Legacy domain; public identity is Vita Energy / Mustafa Gökhan.
   document.querySelectorAll('.logo .logo-text').forEach(logo => {
     logo.innerHTML = 'VITA ENERGY<span class="logo-sub">MUSTAFA GÖKHAN</span>';
   });
@@ -29,8 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = href.split('#')[0];
     const isActive = (target === '/' && (path === '/' || path.endsWith('/index.html'))) ||
       (target && target !== '/' && path === target) ||
-      (href.startsWith('/vita.html#') && path === '/vita.html') ||
-      (href === '/research/' && path.indexOf('/research') !== -1);
+      (href.startsWith('/vita.html#') && path === '/vita.html');
     if (isActive) link.classList.add('active');
   });
 
@@ -53,13 +51,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (event) {
+    anchor.addEventListener('click', function (e) {
       const id = this.getAttribute('href');
-      const target = id && id.length > 1 ? document.querySelector(id) : null;
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        closeMenu();
+      if (id && id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          closeMenu();
+        }
       }
     });
   });
