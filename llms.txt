@@ -27,7 +27,7 @@ Also:
 - Services hub: https://vitavoltglobal.com/services.html
 - Case studies / technical portfolio: https://vitavoltglobal.com/vaka-calismalari.html
 - Contact: https://vitavoltglobal.com/contact.html
-- Quick feasibility form (homepage): https://vitavoltglobal.com/#hizli-hesapla
+- VITA Quick Calculation (GES + economic pre-feasibility): https://vitavoltglobal.com/quick-calculation.html
 
 Core commercial domains include GES, BESS, EPC, carbon advisory, water systems and energy consulting for industrial, commercial and residential clients in Türkiye. Pre-feasibility is not a final offer. Customer entry line: Tüketim ve saha verisiyle GES / BESS için ücretsiz ön değerlendirme.
 
