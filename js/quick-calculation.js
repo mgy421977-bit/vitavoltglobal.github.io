@@ -9,6 +9,14 @@
   var metrics = document.getElementById('resultMetrics');
   var warnings = document.getElementById('resultWarnings');
   var validationLine = document.getElementById('validationLine');
+  var cityList = document.getElementById('cityList');
+  if (cityList && window.MitosCore && Array.isArray(window.MitosCore.cityNames)) {
+    window.MitosCore.cityNames.forEach(function (city) {
+      var option = document.createElement('option');
+      option.value = city;
+      cityList.appendChild(option);
+    });
+  }
   function value(name) { var field = form.elements[name]; return field ? field.value : ''; }
   function number(name) { var v = Number(value(name)); return Number.isFinite(v) ? v : 0; }
   function fmt(value, digits) { return Number(value || 0).toLocaleString('tr-TR', { maximumFractionDigits: digits == null ? 0 : digits }); }
@@ -84,7 +92,9 @@
         metric('İnverter', inv.configuration || (fmt(inv.powerKw) + ' kW × ' + fmt(inv.count))) +
         metric('Tahmini yıllık üretim', fmt(calc.solar.annualProductionKwh) + ' kWh') +
         metric('Tahmini öz tüketim', fmt(eco.selfConsumedKwh) + ' kWh/yıl') +
+        metric('Tahmini yıllık değişken fatura', money(eco.estimatedAnnualBillTry)) +
         metric('Yıllık fatura tasarrufu', money(eco.estimatedAnnualSavingsTry), true) +
+        metric('Şebekeden tahmini enerji', fmt(eco.gridImportKwh) + ' kWh/yıl') +
         metric('Tahmini değişken fatura azalımı', fmt(eco.estimatedBillReductionPct, 1) + '%') +
         metric('CO₂ azaltım potansiyeli', fmt(calc.solar.co2ReductionKg) + ' kg/yıl') +
         metric('BESS ön taraması', calc.bess.recommended ? fmt(calc.bess.suggestedCapacityKwh, 1) + ' kWh aday kapasite' : 'Bu girdilerle tetiklenmedi');
@@ -95,9 +105,13 @@
       if (calc.sizing && calc.sizing.areaLimited) {
         warningHtml += '<div class="qc-warning"><strong>Alan sınırı:</strong> Tüketim hedefi yaklaşık ' + esc(fmt(calc.sizing.requiredKwpBeforeAreaCap, 2)) + ' kWp gerektiriyor; girilen kullanılabilir alan yaklaşık ' + esc(fmt(calc.sizing.maximumAreaKwp, 2)) + ' kWp kapasite sağlıyor. Hesaplanan sistem fiziksel alanla sınırlandırıldı.</div>';
       }
+      var citySource = calc.mitos && calc.mitos.complete && calc.mitos.complete.sources ? calc.mitos.complete.sources.city : 'UNKNOWN';
+      if (citySource === 'DEFAULT_FALLBACK') {
+        warningHtml += '<div class="qc-warning"><strong>Şehir verisi bulunamadı:</strong> MITOS genel varsayılan güneş/yağış referansını kullandı. Daha doğru sonuç için Türkiye il adlarından birini seçin.</div>';
+      }
       warningHtml += '<div class="qc-warning">Ekonomik model; kullanıcı tarifesi ve öz tüketim oranıyla hesaplanır. Fazla üretime satış geliri yazılmaz. Saatlik/15 dakikalık yük profili olmadan BESS tasarrufu ve arbitraj geliri hesaplanmaz.</div>';
       warnings.innerHTML = warningHtml;
-      validationLine.textContent = 'Doğrulama: VITA ' + (calc.validation.ok ? 'PASS' : 'CHECK') + ' · ANNE ' + (calc.anne.test.status || 'TESTED') + ' · MITOS ' + ((calc.mitos && calc.mitos.complete && calc.mitos.complete.version) || 'INPUT COMPLETION');
+      validationLine.textContent = 'Doğrulama: VITA ' + (calc.validation.ok ? 'PASS' : 'CHECK') + ' · ANNE ' + (calc.anne.test.status || 'TESTED') + ' · MITOS ' + ((calc.mitos && calc.mitos.complete && calc.mitos.complete.version) || 'INPUT COMPLETION') + ' · Şehir veri kaynağı: ' + citySource;
       results.style.display = 'block';
       setStatus('Hesaplama tamamlandı. Bu çıktı ön fizibilitedir; nihai mühendislik tasarımı değildir.', false);
       results.scrollIntoView({ behavior: 'smooth', block: 'start' });
