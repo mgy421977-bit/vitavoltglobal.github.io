@@ -91,7 +91,9 @@ test.describe('VITA website entry points', () => {
     await expect(page.locator('#landArea')).toHaveValue('300');
     await expect(page.locator('#peakDemand')).toHaveValue('85');
     await expect(page.locator('#bomPanelSelect')).toHaveValue('655');
-    await expect(page.locator('#analysisStatus')).toContainText('Quick Calculation aktarımı alındı');
+    await expect(page.locator('#analysisStatus')).toContainText('Quick Calculation');
+    await expect.poll(() => page.evaluate(() => window.__vitaQuickImport && window.__vitaQuickImport.specificYieldKwhKwp)).toBe(1500);
+    await expect.poll(() => page.evaluate(() => window.__vitaQuickImport && window.__vitaQuickImport.nighttimeShare)).toBe(0.4);
     await page.locator('#runAnalysis').click();
     await expect(page.locator('#analysisStatus')).toContainText('Hesaplama tamamlandı');
     await expect(page.locator('#metrics')).toContainText('kWp');
