@@ -249,7 +249,7 @@ async function researchPrices(options){
 }
 function buildInput(){
  var selectedPanel=Number(val('bomPanelSelect'))||620, selectedInv=val('bomInverterSelect')||'auto';
- return {panelPowerWp:selectedPanel,inverterPowerKw:selectedInv==='auto'?0:Number(selectedInv),city:val('city'),roofAreaM2:num('roofArea'),landAreaM2:num('landArea'),landAvailable:num('landArea')>0,annualConsumptionKwh:num('annualConsumption'),monthlyConsumptionKwh:num('annualConsumption')/12,peakDemandKw:num('peakDemand'),monthlyWaterM3:num('monthlyWater'),annualTco2e:num('annualTco2e'),facilityType:val('facilityType'),annex1Activity:val('annex1')===''?undefined:val('annex1')==='true',sector:val('sector'),company:val('company'),facility:val('facility'),facilityActivityDescription:val('facilityActivityDescription'),annualCapacity:num('annualCapacity'),capacityUnit:val('capacityUnit')};
+ return {panelPowerWp:selectedPanel,inverterPowerKw:selectedInv==='auto'?0:Number(selectedInv),city:val('city'),roofAreaM2:num('roofArea'),landAreaM2:num('landArea'),landAvailable:num('landArea')>0,annualConsumptionKwh:num('annualConsumption'),monthlyConsumptionKwh:num('annualConsumption')/12,peakDemandKw:num('peakDemand'),monthlyWaterM3:num('monthlyWater'),annualTco2e:num('annualTco2e'),facilityType:val('facilityType'),annex1Activity:val('annex1')===''?undefined:val('annex1')==='true',sector:val('sector'),company:val('company'),facility:val('facility'),facilityActivityDescription:val('facilityActivityDescription'),annualCapacity:num('annualCapacity'),capacityUnit:val('capacityUnit'),specificYieldKwhKwp:(window.__vitaQuickImport&&window.__vitaQuickImport.specificYieldKwhKwp)||undefined,nighttimeShare:(window.__vitaQuickImport&&window.__vitaQuickImport.nighttimeShare)||undefined};
 }
 async function run(autoResearch){
  if(!window.VitaEngine||typeof window.VitaEngine.calculate!=='function'){setStatus('VITA Engine yüklenemedi. Sayfayı yenileyin.','vi-warning');return;}
@@ -366,6 +366,7 @@ function importQuickCalculation(){
  var mapping={annualConsumption:'annualConsumption',roofArea:'roofArea',landArea:'landArea',peakDemand:'peakDemand'};
  Object.keys(mapping).forEach(function(key){var v=q.get(key),el=$(mapping[key]);if(v!==null&&el)el.value=v;});
  var panel=q.get('panelPower');if(panel&&$('bomPanelSelect'))$('bomPanelSelect').value=panel;
+ window.__vitaQuickImport={specificYieldKwhKwp:Number(q.get('specificYield')||0),nighttimeShare:Number(q.get('nightShare')||0)};
  if(q.get('landAvailable')==='false'&&$('landArea'))$('landArea').value='0';
  var note='Quick Calculation aktarımı alındı. Tüketim, çatı/arazi, panel ve pik talep girdileri dolduruldu. Lütfen tesis/şirket bilgilerini ve analiz modüllerini kontrol edip hesaplamayı çalıştırın.';
  setStatus(note,'');
