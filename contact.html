@@ -17,7 +17,7 @@
 <h1 style="color:#f8fafc;font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 1rem">Danışmanlık görüşmesi talep edin</h1>
 <p style="color:#94a3b8;line-height:1.7;margin:0 0 1rem">İhtiyacınızı ve çalışma kapsamını birlikte netleştirelim. İlk temas, otomatik teklif veya uygulama taahhüdü anlamına gelmez.</p>
 <p style="margin:0 0 2rem;color:#cbd5e1"><a href="mailto:info@vitavoltglobal.com" style="color:#38bdf8">info@vitavoltglobal.com</a><span style="color:#64748b"> · İzmir, Türkiye</span></p>
-<form id="commercial-lead-form" action="https://formsubmit.co/ajax/info@vitavoltglobal.com" method="POST" style="display:grid;gap:1rem;max-width:520px">
+<form id="ticari-talep" action="https://formsubmit.co/ajax/info@vitavoltglobal.com" method="POST" style="display:grid;gap:1rem;max-width:520px">
 <input type="hidden" name="_subject" value="Vita Energy with Mgyılm@z — Danışmanlık Görüşme Talebi"><input type="text" name="_honey" style="display:none">
 <label style="color:#94a3b8;font-size:.85rem">Ad Soyad<input required name="name" type="text" placeholder="Adınız" style="display:block;width:100%;margin-top:.35rem;padding:.75rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#0a1828;color:#f1f5f9"></label>
 <label style="color:#94a3b8;font-size:.85rem">Şirket<input name="company" type="text" placeholder="Şirket adı" style="display:block;width:100%;margin-top:.35rem;padding:.75rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#0a1828;color:#f1f5f9"></label>
@@ -33,7 +33,7 @@
 <script src="/js/script.js?v=20261214-consulting" defer></script>
 <script>
 (function(){
-  var form=document.getElementById('commercial-lead-form');
+  var form=document.getElementById('ticari-talep');
   if(!form) return;
   var params=new URLSearchParams(window.location.search);
   var selected=params.get('service');
