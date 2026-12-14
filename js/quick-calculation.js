@@ -74,6 +74,7 @@
       };
       var calc = window.AnneCore.runPipeline(input);
       if (!calc || !calc.solar || !calc.anne || !calc.anne.test) throw new Error('ANNE / VITA doğrulama çıktısı eksik.');
+      if (!(calc.solar.dcCapacityKwp > 0)) throw new Error('Girilen çatı/arazi alanında en az bir panel yerleşmiyor. Kullanılabilir alanı kontrol edin.');
       if (!calc.validation || !calc.validation.ok || !calc.anne.test.ok) {
         var failed = (calc.anne.test.checks || []).filter(function (x) { return !x.ok; }).map(function (x) { return x.id; });
         throw new Error('Deterministik doğrulama başarısız. Sonuç yayımlanmadı. Kontroller: ' + (failed.join(', ') || 'VITA validation'));
