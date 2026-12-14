@@ -68,7 +68,7 @@
 <div class="qc-field"><label for="roofArea">Kullanılabilir çatı alanı (m²) *</label><input id="roofArea" name="roofArea" type="number" min="0" step="any" value="500" required></div>
 <div class="qc-field"><label for="landArea">Değerlendirilecek arazi alanı (m²)</label><input id="landArea" name="landArea" type="number" min="0" step="any" value="0"></div>
 <div class="qc-field"><label for="panelPower">Panel gücü</label><select id="panelPower" name="panelPower"><option value="620">620 Wp</option><option value="655">655 Wp</option></select></div>
-<div class="qc-field"><label for="specificYield">Bölgesel özgül üretim varsayımı (kWh/kWp-yıl)</label><input id="specificYield" name="specificYield" type="number" min="300" max="2200" step="10" value="1450"><small>Varsayılan 1.450; proje lokasyonu ve gölgelenmeye göre doğrulanmalıdır.</small></div>
+<div class="qc-field"><label for="specificYield">Kayıp ve performans öncesi referans üretim girdisi (kWh/kWp-yıl)</label><input id="specificYield" name="specificYield" type="number" min="300" max="2200" step="10" value="1450"><small>Varsayılan 1.450. Motor bu girdiye ayrıca %15 sistem kaybı ve %20 performans indirimi uygular; saha lokasyonunda doğrulanmalıdır.</small></div>
 <div class="qc-field"><label for="selfUse">Üretimin eş zamanlı tüketim oranı (%)</label><input id="selfUse" name="selfUse" type="number" min="10" max="100" step="1" value="70"></div>
 <div class="qc-field"><label for="nightShare">Gece tüketim payı (%)</label><input id="nightShare" name="nightShare" type="number" min="0" max="100" step="1" value="35"></div>
 <div class="qc-field"><label for="peakDemand">Pik talep (kW)</label><input id="peakDemand" name="peakDemand" type="number" min="0" step="any" placeholder="Biliyorsanız girin"></div>
@@ -90,7 +90,7 @@
 <div class="qc-metric"><small>Önerilen GES DC kapasitesi</small><strong id="outKwp">—</strong><em id="outPanels">—</em></div>
 <div class="qc-metric"><small>Tahmini yıllık üretim</small><strong id="outProduction">—</strong><em>kWh/yıl</em></div>
 <div class="qc-metric"><small>Tahmini öz tüketim</small><strong id="outSelfUse">—</strong><em>kWh/yıl</em></div>
-<div class="qc-metric"><small>Yıllık enerji maliyeti etkisi</small><strong id="outSavings">—</strong><em>TL/yıl · yaklaşık</em></div>
+<div class="qc-metric"><small>Yıllık öz tüketim maliyeti etkisi</small><strong id="outSavings">—</strong><em>TL/yıl · yaklaşık</em></div>
 <div class="qc-metric"><small>CO₂ azaltım potansiyeli</small><strong id="outCo2">—</strong><em>tCO₂/yıl</em></div>
 <div class="qc-metric"><small>BESS ön boyutlandırma</small><strong id="outBess">—</strong><em id="outBessNote">—</em></div>
 <div class="qc-metric"><small>Basit geri ödeme süresi</small><strong id="outPayback">—</strong><em id="outPaybackNote">Yatırım bedeli girilirse hesaplanır</em></div>
