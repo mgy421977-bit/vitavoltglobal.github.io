@@ -16,7 +16,8 @@ test('VITA Quick Calculation produces validated technical and economic results',
   await page.getByLabel('Teklif / yatırım bedeli (TL, KDV durumu aynı bazda)').fill('2500000');
 
   await page.getByRole('button', { name: 'ÖN FİZİBİLİTEYİ HESAPLA' }).click();
-  await expect(page.locator('#results')).toBeVisible({ timeout: 15000 });
+  await expect(page.locator('#formStatus')).toContainText('Hesaplama tamamlandı', { timeout: 15000 });
+  await expect(page.locator('#results')).toBeVisible();
   await expect(page.locator('#resultMetrics')).toContainText('kWp');
   await expect(page.locator('#resultMetrics')).toContainText('TL/yıl');
   await expect(page.locator('#resultMetrics')).toContainText('Basit geri ödeme süresi');
