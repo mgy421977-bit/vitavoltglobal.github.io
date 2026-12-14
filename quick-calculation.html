@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VITA Quick Calculation | GES & BESS Ön Hesaplama</title>
+<meta name="description" content="Elektrik tüketimi ve çatı alanınızla GES üretimi, tahmini tasarruf, CO2 etkisi ve BESS ön boyutlandırmasını ücretsiz hesaplayın.">
+<link rel="canonical" href="https://vitavoltglobal.com/quick-calculation.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<meta name="theme-color" content="#07111C">
+<style>
+.qc{color:#e2e8f0}.qc-hero{padding:5rem 0 2.5rem;background:linear-gradient(180deg,#07111c,#0b1a2a)}
+.qc-kicker{color:#38bdf8;font-size:.72rem;letter-spacing:.13em;font-weight:800;text-transform:uppercase}
+.qc-hero h1{max-width:850px;font-size:clamp(2rem,4.5vw,3.35rem);line-height:1.08;margin:.7rem 0 1rem;color:#f8fafc}
+.qc-lead{max-width:780px;color:#a9bac8;line-height:1.75}
+.qc-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:1.1rem;align-items:start}
+.qc-card{background:rgba(12,27,42,.9);border:1px solid rgba(148,163,184,.17);border-radius:16px;padding:1.25rem;margin-bottom:1rem}
+.qc-card h2{font-size:1.12rem;color:#f8fafc;margin:0 0 1rem}
+.qc-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.qc-field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.qc-field.full{grid-column:1/-1}
+.qc-field label{font-size:.78rem;font-weight:700;color:#cbd5e1}
+.qc-field input,.qc-field select{width:100%;min-height:46px;box-sizing:border-box;background:#071522;border:1px solid rgba(148,163,184,.25);border-radius:9px;color:#f8fafc;padding:.7rem;font:inherit}
+.qc-field input:focus,.qc-field select:focus{outline:2px solid rgba(56,189,248,.35);border-color:#38bdf8}
+.qc-field small{font-size:.7rem;color:#8295a5;line-height:1.45}
+.qc-check{display:flex;align-items:center;gap:.6rem;color:#cbd5e1;font-size:.82rem;margin-top:.25rem}
+.qc-check input{accent-color:#38bdf8;width:17px;height:17px}
+.qc-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+.qc-note{font-size:.76rem;color:#8295a5;line-height:1.6;margin:.8rem 0 0}
+.qc-status{margin-top:.8rem;padding:.8rem;border:1px solid rgba(56,189,248,.2);border-radius:10px;background:rgba(56,189,248,.05);font-size:.82rem;color:#cbd5e1;line-height:1.5}
+.qc-results[hidden]{display:none}
+.qc-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.qc-metric{padding:.85rem;border:1px solid rgba(148,163,184,.15);border-radius:11px;background:#091827;min-width:0}
+.qc-metric small{display:block;color:#91a4b4;font-size:.72rem;line-height:1.4}
+.qc-metric strong{display:block;color:#f8fafc;font-size:1.2rem;margin-top:.3rem;overflow-wrap:anywhere}
+.qc-metric em{display:block;color:#8295a5;font-size:.68rem;font-style:normal;margin-top:.2rem}
+.qc-assumptions{padding:.85rem;border:1px solid rgba(148,163,184,.15);border-radius:10px;color:#9aabba;font-size:.75rem;line-height:1.6;margin-top:.8rem}
+.qc-disclaimer{border-left:3px solid #38bdf8;padding:.75rem .9rem;background:rgba(56,189,248,.05);color:#a9bac8;font-size:.75rem;line-height:1.65;margin-top:1rem}
+.qc-results h3{font-size:.9rem;margin:1.1rem 0 .6rem;color:#e2e8f0}
+.qc-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.qc-table td{padding:.55rem .2rem;border-bottom:1px solid rgba(148,163,184,.13);color:#a9bac8}
+.qc-table td:last-child{text-align:right;color:#f1f5f9;font-weight:700}
+@media(max-width:800px){.qc-grid{grid-template-columns:1fr}.qc-hero{padding:4rem 0 2rem}}
+@media(max-width:520px){.qc-form{grid-template-columns:1fr}.qc-field.full{grid-column:auto}.qc-metrics{grid-template-columns:1fr 1fr}.qc-metric strong{font-size:1.05rem}.qc-actions .btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="header"><nav class="navbar"><div class="container"><div class="navbar-content">
+<a href="/" class="logo"><span class="logo-text">VITA ENERGY<span class="logo-sub">with Mgyılm@z</span></span></a>
+<div class="nav-menu" id="navMenu"></div>
+<a href="/contact.html#ticari-talep" class="btn btn-primary btn-cta">GÖRÜŞME TALEP ET</a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></div></nav></header>
+<main id="main" class="qc">
+<section class="qc-hero"><div class="container">
+<p class="qc-kicker">VITA INTELLIGENCE · QUICK CALCULATION</p>
+<h1>Enerji verinizi, ilk yatırım senaryosuna dönüştürün.</h1>
+<p class="qc-lead">Elektrik tüketiminizi ve kullanılabilir çatı alanınızı girin. VITA; GES kapasitesi, tahmini yıllık üretim, öz tüketim, enerji maliyeti etkisi, karbon azaltımı ve temel BESS ihtiyacı için ön hesaplama oluştursun.</p>
+</div></section>
+<section class="section"><div class="container"><div class="qc-grid">
+<div>
+<form id="quickCalcForm" class="qc-card" novalidate>
+<h2>01 · Tesis ve tüketim bilgileri</h2>
+<div class="qc-form">
+<div class="qc-field"><label for="monthlyConsumption">Aylık elektrik tüketimi (kWh) *</label><input id="monthlyConsumption" name="monthlyConsumption" type="number" min="1" step="any" value="10000" required></div>
+<div class="qc-field"><label for="monthlyBill">Ortalama aylık fatura (TL) *</label><input id="monthlyBill" name="monthlyBill" type="number" min="1" step="any" value="45000" required><small>Faturadaki toplam tutar üzerinden yaklaşık efektif birim maliyet türetilir.</small></div>
+<div class="qc-field"><label for="roofArea">Kullanılabilir çatı alanı (m²) *</label><input id="roofArea" name="roofArea" type="number" min="0" step="any" value="500" required></div>
+<div class="qc-field"><label for="landArea">Değerlendirilecek arazi alanı (m²)</label><input id="landArea" name="landArea" type="number" min="0" step="any" value="0"></div>
+<div class="qc-field"><label for="panelPower">Panel gücü</label><select id="panelPower" name="panelPower"><option value="620">620 Wp</option><option value="655">655 Wp</option></select></div>
+<div class="qc-field"><label for="specificYield">Kayıp ve performans öncesi referans üretim girdisi (kWh/kWp-yıl)</label><input id="specificYield" name="specificYield" type="number" min="300" max="2200" step="10" value="1450"><small>Varsayılan 1.450. Motor bu girdiye ayrıca %15 sistem kaybı ve %20 performans indirimi uygular; saha lokasyonunda doğrulanmalıdır.</small></div>
+<div class="qc-field"><label for="selfUse">Üretimin eş zamanlı tüketim oranı (%)</label><input id="selfUse" name="selfUse" type="number" min="10" max="100" step="1" value="70"></div>
+<div class="qc-field"><label for="nightShare">Gece tüketim payı (%)</label><input id="nightShare" name="nightShare" type="number" min="0" max="100" step="1" value="35"></div>
+<div class="qc-field"><label for="peakDemand">Pik talep (kW)</label><input id="peakDemand" name="peakDemand" type="number" min="0" step="any" placeholder="Biliyorsanız girin"></div>
+<div class="qc-field"><label for="investmentCost">Toplam yatırım bütçesi (TL)</label><input id="investmentCost" name="investmentCost" type="number" min="0" step="any" placeholder="Opsiyonel — teklif / bütçe"><small>Girilirse basit geri ödeme süresi hesaplanır. Otomatik fiyat teklifi değildir.</small></div>
+<div class="qc-field full"><label class="qc-check"><input id="landAvailable" name="landAvailable" type="checkbox"> Arazi alanını da GES yerleşimine dahil et</label></div>
+</div>
+<div class="qc-actions"><button class="btn btn-primary" type="submit">ÖN HESAPLAMAYI ÇALIŞTIR</button><button class="btn btn-outline" type="reset">GİRDİLERİ SIFIRLA</button></div>
+<div id="calcStatus" class="qc-status" role="status" aria-live="polite">Hesaplama tarayıcınızda yapılır. Girdiğiniz bilgiler sunucuya gönderilmez.</div>
+</form>
+<div class="qc-card"><h2>02 · Hesaplama yaklaşımı</h2>
+<p class="qc-note">VITA Engine'in mevcut deterministik GES boyutlandırma çekirdeği kullanılır. Panel adedi alan ve tüketim sınırlarıyla belirlenir; üretim, özgül üretim ve sistem performans varsayımlarıyla hesaplanır. Tasarruf hesabı, kullanıcı tarafından girilen eş zamanlı tüketim oranına ve faturadan türetilen efektif birim bedele dayanır.</p>
+<p class="qc-note">Yatırım bedeli kullanıcı tarafından girilmedikçe geri ödeme süresi üretilmez. Katalog/BOM referans fiyatları nihai teklif veya doğrulanmış piyasa fiyatı olarak sunulmaz.</p>
+</div>
+</div>
+<aside>
+<div id="calcResults" class="qc-card qc-results" hidden>
+<h2>03 · Ön hesaplama sonuçları</h2>
+<div class="qc-metrics">
+<div class="qc-metric"><small>Önerilen GES DC kapasitesi</small><strong id="outKwp">—</strong><em id="outPanels">—</em></div>
+<div class="qc-metric"><small>Tahmini yıllık üretim</small><strong id="outProduction">—</strong><em>kWh/yıl</em></div>
+<div class="qc-metric"><small>Tahmini öz tüketim</small><strong id="outSelfUse">—</strong><em>kWh/yıl</em></div>
+<div class="qc-metric"><small>Yıllık öz tüketim maliyeti etkisi</small><strong id="outSavings">—</strong><em>TL/yıl · yaklaşık</em></div>
+<div class="qc-metric"><small>CO₂ azaltım potansiyeli</small><strong id="outCo2">—</strong><em>tCO₂/yıl</em></div>
+<div class="qc-metric"><small>BESS ön boyutlandırma</small><strong id="outBess">—</strong><em id="outBessNote">—</em></div>
+<div class="qc-metric"><small>Basit geri ödeme süresi</small><strong id="outPayback">—</strong><em id="outPaybackNote">Yatırım bedeli girilirse hesaplanır</em></div>
+<div class="qc-metric"><small>Çatı / arazi kapasite sınırı</small><strong id="outArea">—</strong><em id="outAreaNote">—</em></div>
+</div>
+<h3>Hesaplama özeti</h3>
+<table class="qc-table"><tbody>
+<tr><td>Yıllık tüketim</td><td id="outAnnualConsumption">—</td></tr>
+<tr><td>Faturadan türetilen efektif birim bedel</td><td id="outTariff">—</td></tr>
+<tr><td>Üretimin eş zamanlı tüketim varsayımı</td><td id="outRatio">—</td></tr>
+<tr><td>Model özgül üretim girdisi</td><td id="outYield">—</td></tr>
+<tr><td>Hesaplama motoru</td><td id="outEngine">—</td></tr>
+</tbody></table>
+<div class="qc-assumptions" id="outAssumptions"></div>
+<div class="qc-disclaimer">Bu çıktı ücretsiz ön fizibilite niteliğindedir; keşif, gölgelenme analizi, statik uygunluk, bağlantı görüşü, saatlik tüketim profili, tarife bileşenleri ve detaylı mühendislik çalışmasının yerine geçmez. BESS kapasitesi yalnızca ilk senaryo önerisidir; batarya seçimi için yük profili ve güç gereksinimi doğrulanmalıdır.</div>
+<div class="qc-actions"><button class="btn btn-outline" id="copyResults" type="button">SONUÇLARI KOPYALA</button><a class="btn btn-primary" href="/contact.html#ticari-talep">TEKNİK DEĞERLENDİRME TALEP ET</a></div>
+</div>
+<div class="qc-card"><h2>VITA Intelligence</h2><p class="qc-note">Ön hesaplama, doğru teknik soruları belirlemek için ilk adımdır. Proje verileri doğrulandığında GES, BESS ve enerji yönetimi senaryoları daha ayrıntılı incelenebilir.</p><p style="margin-top:1rem"><a href="/vita-energy-intelligence.html" style="color:#38bdf8">VITA Intelligence hakkında bilgi →</a></p></div>
+</aside>
+</div></div></section>
+</main>
+<footer class="footer"><div class="container"><p style="color:#64748b;font-size:.85rem;text-align:center">© Vita Energy with Mgyılm@z · <a href="/contact.html" style="color:#94a3b8">İletişim</a> · <a href="/privacy.html" style="color:#94a3b8">Gizlilik</a></p></div></footer>
+<script src="/js/vita-engine.js?v=2026-12-14-qc2"></script>
+<script src="/js/vita-engine-sizing.js?v=2026-12-14-qc2"></script>
+<script src="/js/quick-calculation.js?v=2026-12-14-qc2" defer></script>
+<script src="/js/script.js?v=20261214" defer></script>
+</body>
+</html>

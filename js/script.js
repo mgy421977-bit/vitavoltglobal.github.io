@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="/vita.html" class="nav-link">VITA HİZMETLERİ</a>
       <a href="/vita.html#vita-home" class="nav-link">VITA HOME</a>
       <a href="/vita-energy-intelligence.html" class="nav-link">VITA INTELLIGENCE</a>
+      <a href="/quick-calculation.html" class="nav-link">HIZLI HESAPLAMA</a>
       <a href="/about.html" class="nav-link">HAKKIMDA</a>
       <a href="/contact.html" class="nav-link">İLETİŞİM</a>`;
   }
