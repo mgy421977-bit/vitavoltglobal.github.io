@@ -360,8 +360,19 @@ async function testPriceGateway(){
    return false;
  }finally{if(btn){btn.disabled=false;btn.textContent='GATEWAY TEST ET';}}
 }
+function importQuickCalculation(){
+ var q=new URLSearchParams(window.location.search);
+ if(q.get('source')!=='quick-calculation')return;
+ var mapping={annualConsumption:'annualConsumption',roofArea:'roofArea',landArea:'landArea',peakDemand:'peakDemand'};
+ Object.keys(mapping).forEach(function(key){var v=q.get(key),el=$(mapping[key]);if(v!==null&&el)el.value=v;});
+ var panel=q.get('panelPower');if(panel&&$('bomPanelSelect'))$('bomPanelSelect').value=panel;
+ if(q.get('landAvailable')==='false'&&$('landArea'))$('landArea').value='0';
+ var note='Quick Calculation aktarımı alındı. Tüketim, çatı/arazi, panel ve pik talep girdileri dolduruldu. Lütfen tesis/şirket bilgilerini ve analiz modüllerini kontrol edip hesaplamayı çalıştırın.';
+ setStatus(note,'');
+}
 function init(){
  var c=$('city');cities.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;c.appendChild(o);});
+ importQuickCalculation();
  if($('runAnalysis'))$('runAnalysis').addEventListener('click',function(){run(true);});
  if($('webPriceSearch'))$('webPriceSearch').addEventListener('click',researchPrices);
  if($('bomPanelSelect'))$('bomPanelSelect').addEventListener('change',applyEquipmentSelection);
