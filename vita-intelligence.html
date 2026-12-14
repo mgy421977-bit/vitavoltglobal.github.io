@@ -122,37 +122,8 @@
 <script src="js/vita-engine.js?v=2026-09-25-v4.3-mc4-dc-pano"></script>
 <script src="js/vita-regulatory-engine.js?v=2026-09-25-regulatory-v1"></script>
 <script src="js/vita-engine-sizing.js?v=2026-09-25-inverter-80pct-v6"></script>
-<script src="js/vita-price-intelligence.js?v=2026-09-25-v1"></script>\n<script src="js/vita-anne-review.js?v=2026-09-25-v1"></script>\n<script src="js/vita-intelligence-studio.js?v=2026-09-25-v27"></script>
-<script>
-(function () {
-  function applyQuickCalculationImport() {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('source') !== 'quick-calculation') return;
-    var fields = ['annualConsumption', 'roofArea', 'landArea', 'peakDemand'];
-    fields.forEach(function (id) {
-      var value = params.get(id);
-      var input = document.getElementById(id);
-      if (value !== null && input) input.value = value;
-    });
-    if (params.get('landAvailable') === 'false' && document.getElementById('landArea')) {
-      document.getElementById('landArea').value = '0';
-    }
-    var panel = params.get('panelPower');
-    var panelSelect = document.getElementById('bomPanelSelect');
-    if (panel && panelSelect) panelSelect.value = panel;
-    window.__vitaQuickImport = {
-      specificYieldKwhKwp: Number(params.get('specificYield') || 0),
-      nighttimeShare: Number(params.get('nightShare') || 0)
-    };
-    var status = document.getElementById('analysisStatus');
-    if (status) status.textContent = 'Quick Calculation girdileri aktarıldı. Bilgileri kontrol edip analizi başlatın.';
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyQuickCalculationImport);
-  } else {
-    applyQuickCalculationImport();
-  }
-})();
-</script>
+<script src="js/vita-price-intelligence.js?v=2026-09-25-v1"></script>
+<script src="js/vita-anne-review.js?v=2026-09-25-v1"></script>
+<script src="js/vita-intelligence-studio.js?v=2026-12-14-studio-init-v28"></script>
 <script src="js/script.js"></script>
 </body></html>
