@@ -19,4 +19,5 @@ assert.strictEqual(noCapex.simplePaybackYears, null);
 assert.strictEqual(noCapex.estimatedAnnualSavingsTry, 12000);
 assert.throws(() => calc({ annualConsumptionKwh: 1, annualProductionKwh: 1, tariffTryPerKwh: 1, selfConsumptionPct: 101 }), /%100/);
 assert.throws(() => calc({ annualConsumptionKwh: 0, annualProductionKwh: 1, tariffTryPerKwh: 1, selfConsumptionPct: 50 }), /sıfırdan büyük/);
+assert.throws(() => calc({ annualConsumptionKwh: 100, annualProductionKwh: 100, tariffTryPerKwh: 1, selfConsumptionPct: 50, investmentCostTry: 0 }), /Yatırım bedeli/);
 console.log('VITA Quick Calculation economic model tests: PASS');
