@@ -213,7 +213,7 @@ async function researchPrices(options){
    request.items=request.items.map(function(x){
      return Object.assign({},x,{sourceUrls:(bom[x.bomIndex]&&bom[x.bomIndex].priceSourceUrls)||[]});
    });
-   var endpoint=gateway.replace(/\\/$/,''); if(!/\\/price-intelligence$/.test(endpoint))endpoint+='/price-intelligence';
+    var endpoint=gateway.replace(/\/$/,''); if(!/\/price-intelligence$/.test(endpoint))endpoint+='/price-intelligence';
    var res=await fetch(endpoint,{
      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)
    });
@@ -347,7 +347,7 @@ async function testPriceGateway(){
  if(!url){status('<span class="vi-ai-dot bad"></span><span>Gateway URL girilmedi.</span>','bad');setStatus('Gateway testi için URL gerekli.','vi-warning');return false;}
  if(btn){btn.disabled=true;btn.textContent='TEST EDİLİYOR…';}
  try{
-   var base=url.replace(/\\/price-intelligence\\/?$/,'').replace(/\\/$/,'');
+   var base=url.replace(/\/price-intelligence\/?$/,'').replace(/\/$/,'');
    var res=await fetch(base+'/health',{method:'GET'});
    var data=await res.json();
    if(!res.ok||!data.ok)throw new Error(data&&data.error?data.error:('HTTP '+res.status));
