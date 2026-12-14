@@ -83,7 +83,20 @@ test.describe('VITA Quick Calculation', () => {
   }
 });
 
-test.describe('VITA website entry points', () => {
+test.describe('VITA website entry points', () => {\n  test('Quick Calculation transfers inputs into VITA Intelligence Studio', async ({ page }) => {
+    await page.goto('/vita-intelligence.html?source=quick-calculation&annualConsumption=120000&roofArea=650&landArea=300&landAvailable=true&panelPower=655&peakDemand=85&nightShare=0.4&specificYield=1500', { waitUntil: 'networkidle' });
+    await expect(page.locator('#annualConsumption')).toHaveValue('120000');
+    await expect(page.locator('#roofArea')).toHaveValue('650');
+    await expect(page.locator('#landArea')).toHaveValue('300');
+    await expect(page.locator('#peakDemand')).toHaveValue('85');
+    await expect(page.locator('#bomPanelSelect')).toHaveValue('655');
+    await expect(page.locator('#analysisStatus')).toContainText('Quick Calculation aktarımı alındı');
+    await page.locator('#runAnalysis').click();
+    await expect(page.locator('#analysisStatus')).toContainText('Hesaplama tamamlandı');
+    await expect(page.locator('#metrics')).toContainText('kWp');
+  });
+
+
   test('homepage and Intelligence page link to Quick Calculation', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     await expect(page.locator('h1')).toContainText('Enerjiden karara');
