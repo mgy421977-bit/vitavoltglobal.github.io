@@ -84,6 +84,23 @@ test.describe('VITA Quick Calculation', () => {
 });
 
 test.describe('VITA website entry points', () => {
+  test('Quick Calculation transfers inputs into VITA Intelligence Studio', async ({ page }) => {
+    await page.goto('/vita-intelligence.html?source=quick-calculation&annualConsumption=120000&roofArea=650&landArea=300&landAvailable=true&panelPower=655&peakDemand=85&nightShare=0.4&specificYield=1500', { waitUntil: 'networkidle' });
+    await expect.poll(() => page.evaluate(() => window.__vitaStudioReady === true)).toBe(true);
+    await expect(page.locator('#annualConsumption')).toHaveValue('120000');
+    await expect(page.locator('#roofArea')).toHaveValue('650');
+    await expect(page.locator('#landArea')).toHaveValue('300');
+    await expect(page.locator('#peakDemand')).toHaveValue('85');
+    await expect(page.locator('#bomPanelSelect')).toHaveValue('655');
+    await expect(page.locator('#analysisStatus')).toContainText('Quick Calculation');
+    await expect.poll(() => page.evaluate(() => window.__vitaQuickImport && window.__vitaQuickImport.specificYieldKwhKwp)).toBe(1500);
+    await expect.poll(() => page.evaluate(() => window.__vitaQuickImport && window.__vitaQuickImport.nighttimeShare)).toBe(0.4);
+    await page.locator('#runAnalysis').click();
+    await expect(page.locator('#analysisStatus')).toContainText('Hesaplama tamamlandı');
+    await expect(page.locator('#metrics')).toContainText('kWp');
+  });
+
+
   test('homepage and Intelligence page link to Quick Calculation', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     await expect(page.locator('h1')).toContainText('Enerjiden karara');
@@ -91,6 +108,11 @@ test.describe('VITA website entry points', () => {
 
     await page.goto('/vita-energy-intelligence.html', { waitUntil: 'networkidle' });
     await expect(page.locator('main a[href="/quick-calculation.html"]')).toContainText('Hızlı hesaplamayı başlat');
+
+    await page.goto('/vita-m75.html', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toHaveText('VITA M75');
+    await expect(page.locator('main')).toContainText('15,36 kWh');
+    await expect(page.locator('main')).toContainText('Deye');
   });
 
   test('mobile navigation opens and closes', async ({ page }) => {

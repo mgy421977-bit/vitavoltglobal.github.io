@@ -143,6 +143,19 @@
       ' kgCO₂/kWh. Faturadan türetilen efektif birim bedel, tarife kalemlerinin ayrıştırılmış analizi değildir.'
     );
 
+    const studioParams = new URLSearchParams({
+      source: 'quick-calculation',
+      annualConsumption: String(data.annualConsumption),
+      roofArea: String(data.roofArea),
+      landArea: String(data.landArea),
+      landAvailable: String(byId('landAvailable').checked),
+      panelPower: String(number(byId('panelPower').value)),
+      peakDemand: String(number(byId('peakDemand').value)),
+      nightShare: String(data.nightShare),
+      specificYield: String(data.yieldValue)
+    });
+    byId('sendToStudio').href = '/vita-intelligence.html?' + studioParams.toString();
+
     results.hidden = false;
     status.textContent = 'Hesaplama tamamlandı. Sonuçlar ön fizibilite niteliğindedir; doğrulama kontrolü başarılı.';
     status.style.borderColor = 'rgba(74,222,128,.28)';

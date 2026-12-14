@@ -213,7 +213,7 @@ async function researchPrices(options){
    request.items=request.items.map(function(x){
      return Object.assign({},x,{sourceUrls:(bom[x.bomIndex]&&bom[x.bomIndex].priceSourceUrls)||[]});
    });
-   var endpoint=gateway.replace(/\\/$/,''); if(!/\\/price-intelligence$/.test(endpoint))endpoint+='/price-intelligence';
+    var endpoint=gateway.replace(/\/$/,''); if(!/\/price-intelligence$/.test(endpoint))endpoint+='/price-intelligence';
    var res=await fetch(endpoint,{
      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)
    });
@@ -249,7 +249,7 @@ async function researchPrices(options){
 }
 function buildInput(){
  var selectedPanel=Number(val('bomPanelSelect'))||620, selectedInv=val('bomInverterSelect')||'auto';
- return {panelPowerWp:selectedPanel,inverterPowerKw:selectedInv==='auto'?0:Number(selectedInv),city:val('city'),roofAreaM2:num('roofArea'),landAreaM2:num('landArea'),landAvailable:num('landArea')>0,annualConsumptionKwh:num('annualConsumption'),monthlyConsumptionKwh:num('annualConsumption')/12,peakDemandKw:num('peakDemand'),monthlyWaterM3:num('monthlyWater'),annualTco2e:num('annualTco2e'),facilityType:val('facilityType'),annex1Activity:val('annex1')===''?undefined:val('annex1')==='true',sector:val('sector'),company:val('company'),facility:val('facility'),facilityActivityDescription:val('facilityActivityDescription'),annualCapacity:num('annualCapacity'),capacityUnit:val('capacityUnit')};
+ return {panelPowerWp:selectedPanel,inverterPowerKw:selectedInv==='auto'?0:Number(selectedInv),city:val('city'),roofAreaM2:num('roofArea'),landAreaM2:num('landArea'),landAvailable:num('landArea')>0,annualConsumptionKwh:num('annualConsumption'),monthlyConsumptionKwh:num('annualConsumption')/12,peakDemandKw:num('peakDemand'),monthlyWaterM3:num('monthlyWater'),annualTco2e:num('annualTco2e'),facilityType:val('facilityType'),annex1Activity:val('annex1')===''?undefined:val('annex1')==='true',sector:val('sector'),company:val('company'),facility:val('facility'),facilityActivityDescription:val('facilityActivityDescription'),annualCapacity:num('annualCapacity'),capacityUnit:val('capacityUnit'),specificYieldKwhKwp:(window.__vitaQuickImport&&window.__vitaQuickImport.specificYieldKwhKwp)||undefined,nighttimeShare:(window.__vitaQuickImport&&window.__vitaQuickImport.nighttimeShare)||undefined};
 }
 async function run(autoResearch){
  if(!window.VitaEngine||typeof window.VitaEngine.calculate!=='function'){setStatus('VITA Engine yüklenemedi. Sayfayı yenileyin.','vi-warning');return;}
@@ -347,7 +347,7 @@ async function testPriceGateway(){
  if(!url){status('<span class="vi-ai-dot bad"></span><span>Gateway URL girilmedi.</span>','bad');setStatus('Gateway testi için URL gerekli.','vi-warning');return false;}
  if(btn){btn.disabled=true;btn.textContent='TEST EDİLİYOR…';}
  try{
-   var base=url.replace(/\\/price-intelligence\\/?$/,'').replace(/\\/$/,'');
+   var base=url.replace(/\/price-intelligence\/?$/,'').replace(/\/$/,'');
    var res=await fetch(base+'/health',{method:'GET'});
    var data=await res.json();
    if(!res.ok||!data.ok)throw new Error(data&&data.error?data.error:('HTTP '+res.status));
@@ -360,21 +360,41 @@ async function testPriceGateway(){
    return false;
  }finally{if(btn){btn.disabled=false;btn.textContent='GATEWAY TEST ET';}}
 }
+function importQuickCalculation(){
+ var q=new URLSearchParams(window.location.search);
+ if(q.get('source')!=='quick-calculation')return;
+ var mapping={annualConsumption:'annualConsumption',roofArea:'roofArea',landArea:'landArea',peakDemand:'peakDemand'};
+ Object.keys(mapping).forEach(function(key){var v=q.get(key),el=$(mapping[key]);if(v!==null&&el)el.value=v;});
+ var panel=q.get('panelPower');if(panel&&$('bomPanelSelect'))$('bomPanelSelect').value=panel;
+ window.__vitaQuickImport={specificYieldKwhKwp:Number(q.get('specificYield')||0),nighttimeShare:Number(q.get('nightShare')||0)};
+ if(q.get('landAvailable')==='false'&&$('landArea'))$('landArea').value='0';
+ var note='Quick Calculation aktarımı alındı. Tüketim, çatı/arazi, panel ve pik talep girdileri dolduruldu. Lütfen tesis/şirket bilgilerini ve analiz modüllerini kontrol edip hesaplamayı çalıştırın.';
+ setStatus(note,'');
+}
+function bind(id,event,handler){var el=$(id);if(el)el.addEventListener(event,handler);}
 function init(){
- var c=$('city');cities.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;c.appendChild(o);});
- if($('runAnalysis'))$('runAnalysis').addEventListener('click',function(){run(true);});
- if($('webPriceSearch'))$('webPriceSearch').addEventListener('click',researchPrices);
- if($('bomPanelSelect'))$('bomPanelSelect').addEventListener('change',applyEquipmentSelection);
- if($('bomInverterSelect'))$('bomInverterSelect').addEventListener('change',applyEquipmentSelection);
- if($('applyBomPrices'))$('applyBomPrices').addEventListener('click',applyBomPrices);
- if($('savePriceGateway'))$('savePriceGateway').addEventListener('click',savePriceGateway);
- if($('testPriceGateway'))$('testPriceGateway').addEventListener('click',testPriceGateway);
- if($('clearPriceGateway'))$('clearPriceGateway').addEventListener('click',clearPriceGateway);
+ // Bind the primary action first so optional UI controls cannot disable the analysis workflow.
+ bind('runAnalysis','click',function(event){event.preventDefault();run(true);});
+ var c=$('city');
+ if(c)cities.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;c.appendChild(o);});
+ importQuickCalculation();
+ bind('webPriceSearch','click',researchPrices);
+ bind('bomPanelSelect','change',applyEquipmentSelection);
+ bind('bomInverterSelect','change',applyEquipmentSelection);
+ bind('applyBomPrices','click',applyBomPrices);
+ bind('savePriceGateway','click',savePriceGateway);
+ bind('testPriceGateway','click',testPriceGateway);
+ bind('clearPriceGateway','click',clearPriceGateway);
  loadPriceGateway();
- $('saveProject').addEventListener('click',save);$('photos').addEventListener('change',photos);
- document.querySelectorAll('[data-price]').forEach(function(i){i.addEventListener('input',quote);});$('currency').addEventListener('change',quote);
- $('lockQuote').addEventListener('click',lock);$('copyPayload').addEventListener('click',payload);$('printPackage').addEventListener('click',function(){if(!window.__vitaStudio)run();window.print();});
+ bind('saveProject','click',save);
+ bind('photos','change',photos);
+ document.querySelectorAll('[data-price]').forEach(function(i){i.addEventListener('input',quote);});
+ bind('currency','change',quote);
+ bind('lockQuote','click',lock);
+ bind('copyPayload','click',payload);
+ bind('printPackage','click',function(){if(!window.__vitaStudio)run();window.print();});
  load();quote();
+ window.__vitaStudioReady=true;
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
