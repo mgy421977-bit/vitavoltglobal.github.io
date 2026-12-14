@@ -107,6 +107,11 @@ test.describe('VITA website entry points', () => {
 
     await page.goto('/vita-energy-intelligence.html', { waitUntil: 'networkidle' });
     await expect(page.locator('main a[href="/quick-calculation.html"]')).toContainText('Hızlı hesaplamayı başlat');
+
+    await page.goto('/vita-m75.html', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toHaveText('VITA M75');
+    await expect(page.locator('main')).toContainText('15,36 kWh');
+    await expect(page.locator('main')).toContainText('Deye');
   });
 
   test('mobile navigation opens and closes', async ({ page }) => {
