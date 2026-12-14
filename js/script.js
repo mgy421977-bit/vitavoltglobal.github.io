@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     navMenu.innerHTML = `
       <a href="/" class="nav-link">ANA SAYFA</a>
       <a href="/vita.html" class="nav-link">VITA HİZMETLERİ</a>
-      <a href="/vita.html#vita-home" class="nav-link">VITA HOME</a>
+      <a href="/vita-home.html" class="nav-link">VITA HOME</a>
       <a href="/vita-energy-intelligence.html" class="nav-link">VITA INTELLIGENCE</a>
       <a href="/quick-calculation.html" class="nav-link">HIZLI HESAPLAMA</a>
       <a href="/about.html" class="nav-link">HAKKIMDA</a>
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = href.split('#')[0];
     const isActive = (target === '/' && (path === '/' || path.endsWith('/index.html'))) ||
       (target && target !== '/' && path === target) ||
-      (href.startsWith('/vita.html#') && path === '/vita.html');
+      (href.startsWith('/vita.html#') && path === '/vita.html') || (target === '/vita-home.html' && path === '/vita-home.html');
     if (isActive) link.classList.add('active');
   });
 

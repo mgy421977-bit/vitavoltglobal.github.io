@@ -138,3 +138,12 @@ Public pages and repositories are the source of truth. Unsupported investment, t
 - Research (not finished products): ANNE AI, Oxygen ClimateTech, ACS, SOLIS-LUMEN, EDCS — presented with maturity labels; no completed AGI or commercial ClimateTech production claim.
 - Roadmap (goal, not a performance claim): Real Energy Infrastructure → Energy Data → Intelligence → Verified Investment Decision.
 - Do not invent revenue, valuation, headcount, or return rates.
+
+
+## VITA HOME — Modular Living Series
+
+- Family page: https://vitavoltglobal.com/vita-home.html
+- Brand architecture: VITA HOME / MODULAR LIVING SERIES / Live intelligently. / One intelligent ecosystem. Different ways of living.
+- Models: M75 (75 m², 1+1); M105 (105 m², 2+1 or 2+2); M135 (135 m², 3+2, four-to-five-person household target); M200+ (200 m² and above).
+- Shared concept layers: solar generation and storage, energy management, heating/cooling and ventilation, water reuse options, EV charging readiness and smart-living controls.
+- Model descriptions are concept-level positioning. Final system capacities, equipment brands/models, performance and costs require project-specific engineering and validation.
