@@ -31,13 +31,13 @@ test.describe('VITA advisory portfolio responsive QA', () => {
       });
 
       await page.goto('/vita.html', { waitUntil: 'networkidle' });
-      await expect(page.locator('h1')).toContainText('Danışmanlık, analiz ve konsept geliştirme');
-      for (const id of ['vita-energy', 'vita-business', 'vita-home', 'vita-consulting', 'vita-concept', 'vita-intelligence']) {
+      await expect(page.locator('h1')).toContainText('Danışmanlık alanları');
+      for (const id of ['vita-energy', 'vita-home', 'vita-intelligence']) {
         await expect(page.locator(`#${id}`)).toHaveCount(1);
         await expect(page.locator(`#${id} h2`)).toBeVisible();
       }
-      await expect(page.locator('.vita-legal-note')).toContainText('EPC taahhüdü içermez');
-      await expect(page.locator('#navMenu a[href="/research/"]')).toHaveCount(1);
+      await expect(page.locator('.vita-legal-note')).toContainText('bağımsız danışmanlık markasıdır');
+      await expect(page.locator('#navMenu a[href="/quick-calculation.html"]')).toHaveCount(1);
 
       const hasHorizontalOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth > document.documentElement.clientWidth
@@ -73,11 +73,10 @@ test.describe('VITA homepage and enquiry flow QA', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    await expect(page.locator('h1')).toContainText('Bilgiyi');
-    await expect(page.locator('#hizmetler')).toBeVisible();
-    await expect(page.locator('#cozum-ortaklari')).toContainText('Aden Solar');
-    await expect(page.locator('#cozum-ortaklari a[href="https://www.adensolar.com.tr/tr"]')).toHaveCount(1);
-    await expect(page.locator('#navMenu a[href="/research/"]')).toContainText('ARAŞTIRMA');
+    await expect(page.locator('h1')).toContainText('Enerjiden karara. Veriden yola.');
+    await expect(page.locator('.hero a[href="/quick-calculation.html"]')).toBeVisible();
+    await expect(page.locator('a[href="/vita-energy-intelligence.html"]').first()).toBeVisible();
+    await expect(page.locator('#navMenu a[href="/quick-calculation.html"]')).toHaveCount(1);
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     expect(overflow, 'homepage should not overflow horizontally on mobile').toBe(false);
@@ -88,11 +87,10 @@ test.describe('VITA homepage and enquiry flow QA', () => {
   test('contact form is structured for advisory enquiries', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/contact.html', { waitUntil: 'networkidle' });
-    await expect(page.locator('h1')).toContainText('Birlikte değerlendirelim');
+    await expect(page.locator('h1')).toContainText('Görüşme talep edin');
     await expect(page.locator('#commercial-lead-form')).toBeVisible();
-    await expect(page.locator('#lead-service option')).toContainText(['VITA Energy', 'VITA Business', 'VITA Home', 'VITA Konsept']);
-    await expect(page.locator('#lead-name')).toHaveAttribute('required', '');
-    await expect(page.locator('#lead-email')).toHaveAttribute('required', '');
+    await expect(page.locator('#commercial-lead-form input[name="name"]')).toHaveAttribute('required', '');
+    await expect(page.locator('#commercial-lead-form input[name="email"]')).toHaveAttribute('required', '');
   });
 
   test('Research hub loads and preserves its language controls', async ({ page }) => {

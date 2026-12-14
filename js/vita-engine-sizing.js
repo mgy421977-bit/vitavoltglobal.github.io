@@ -17,46 +17,77 @@
     if (!list.length || dcKwp <= 0) return { opt: null, count: 0, totalKw: 0, fallback: false, reason: 'no_catalog_or_zero_dc' };
 
     var target = dcKwp * 0.80;
-    /* Prefer exact/closest feasible AC capacity to 80% of DC; catalog combinations may mix inverter sizes. */
-    var maxUnits = Math.min(32, Math.floor(dcKwp / Math.min.apply(null, list.map(function (o) { return num(o.power_kw); }))));
-    var candidates = [];
-
-    function walk(index, remainingKw, counts, totalKw, totalCost, units) {
-      if (index >= list.length) {
-        if (units > 0 && totalKw <= dcKwp + 1e-9) {
-          var combo = [];
-          list.forEach(function (o, i) { if (counts[i]) combo.push({ opt: o, count: counts[i] }); });
-          candidates.push({ combo: combo, totalKw: totalKw, cost: totalCost, units: units, distance: Math.abs(totalKw - target) });
-        }
-        return;
-      }
-      var unit = num(list[index].power_kw);
-      var maxCount = Math.min(Math.floor(remainingKw / unit + 1e-9), maxUnits - units);
-      for (var c = 0; c <= maxCount; c++) {
-        counts[index] = c;
-        walk(index + 1, remainingKw - c * unit, counts, totalKw + c * unit, totalCost + c * num(list[index].base_usd), units + c);
-      }
-      counts[index] = 0;
-    }
-    walk(0, dcKwp, [], 0, 0, 0);
-
-    if (!candidates.length) {
+    var minPower = Math.min.apply(null, list.map(function (o) { return num(o.power_kw); }));
+    var maxUnits = Math.min(32, Math.floor(dcKwp / minPower));
+    if (maxUnits < 1) {
       var covering = list.find(function (o) { return num(o.power_kw) >= dcKwp; }) || list[list.length - 1];
       return { opt: covering, count: 1, totalKw: round2(num(covering.power_kw)), fallback: true, reason: 'smallest_catalog_unit_covering_dc_fallback' };
     }
 
-    candidates.sort(function (a, b) {
-      if (Math.abs(a.distance - b.distance) > 0.0001) return a.distance - b.distance;
-      if (a.units !== b.units) return a.units - b.units;
-      return a.cost - b.cost;
-    });
+    /*
+     * Bounded dynamic programming replaces the previous combinatorial walk.
+     * It preserves the original objective: closest feasible AC/DC target,
+     * then fewer inverter units, then lower catalog cost.
+     */
+    var step = dcKwp > 3000 ? 1 : (dcKwp > 1000 ? 0.5 : 0.1);
+    var capacityUnits = Math.floor((dcKwp + 1e-9) / step);
+    var powerUnits = list.map(function (o) { return Math.max(1, Math.round(num(o.power_kw) / step)); });
+    var layers = [new Map()];
+    layers[0].set(0, { cost: 0, counts: [] });
 
-    var best = candidates[0];
-    var primary = best.combo[0];
-    var sameModel = best.combo.every(function (x) { return x.opt.power_kw === primary.opt.power_kw; });
+    for (var units = 1; units <= maxUnits; units++) {
+      var previous = layers[units - 1];
+      var current = new Map();
+      previous.forEach(function (state, totalUnits) {
+        list.forEach(function (opt, index) {
+          var nextTotal = totalUnits + powerUnits[index];
+          if (nextTotal > capacityUnits) return;
+          var nextCost = state.cost + num(opt.base_usd);
+          var existing = current.get(nextTotal);
+          if (!existing || nextCost < existing.cost) {
+            var counts = state.counts.slice();
+            counts[index] = (counts[index] || 0) + 1;
+            current.set(nextTotal, { cost: nextCost, counts: counts });
+          }
+        });
+      });
+      layers[units] = current;
+    }
+
+    var best = null;
+    for (var unitCount = 1; unitCount <= maxUnits; unitCount++) {
+      layers[unitCount].forEach(function (state, totalUnits) {
+        var totalKw = totalUnits * step;
+        var candidate = {
+          counts: state.counts,
+          totalKw: totalKw,
+          cost: state.cost,
+          units: unitCount,
+          distance: Math.abs(totalKw - target)
+        };
+        if (!best ||
+            candidate.distance < best.distance - 0.0001 ||
+            (Math.abs(candidate.distance - best.distance) <= 0.0001 && candidate.units < best.units) ||
+            (Math.abs(candidate.distance - best.distance) <= 0.0001 && candidate.units === best.units && candidate.cost < best.cost)) {
+          best = candidate;
+        }
+      });
+    }
+
+    if (!best) {
+      var fallback = list.find(function (o) { return num(o.power_kw) >= dcKwp; }) || list[list.length - 1];
+      return { opt: fallback, count: 1, totalKw: round2(num(fallback.power_kw)), fallback: true, reason: 'smallest_catalog_unit_covering_dc_fallback' };
+    }
+
+    var combo = [];
+    list.forEach(function (opt, index) {
+      var count = best.counts[index] || 0;
+      if (count > 0) combo.push({ opt: opt, count: count });
+    });
+    var primary = combo[0];
     return {
-      opt: sameModel ? primary.opt : primary.opt,
-      combo: best.combo,
+      opt: primary.opt,
+      combo: combo,
       count: best.units,
       totalKw: round2(best.totalKw),
       fallback: false,
