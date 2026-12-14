@@ -86,6 +86,7 @@ test.describe('VITA Quick Calculation', () => {
 test.describe('VITA website entry points', () => {
   test('Quick Calculation transfers inputs into VITA Intelligence Studio', async ({ page }) => {
     await page.goto('/vita-intelligence.html?source=quick-calculation&annualConsumption=120000&roofArea=650&landArea=300&landAvailable=true&panelPower=655&peakDemand=85&nightShare=0.4&specificYield=1500', { waitUntil: 'networkidle' });
+    await expect.poll(() => page.evaluate(() => window.__vitaStudioReady === true)).toBe(true);
     await expect(page.locator('#annualConsumption')).toHaveValue('120000');
     await expect(page.locator('#roofArea')).toHaveValue('650');
     await expect(page.locator('#landArea')).toHaveValue('300');
