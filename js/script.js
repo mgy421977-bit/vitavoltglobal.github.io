@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     navMenu.innerHTML = `
       <a href="/" class="nav-link">ANA SAYFA</a>
       <a href="/vita.html" class="nav-link">VITA HİZMETLERİ</a>
+      <a href="/services.html" class="nav-link">DANIŞMANLIK PAKETLERİ</a>
       <a href="/vita-home.html" class="nav-link">VITA HOME</a>
       <a href="/vita-energy-intelligence.html" class="nav-link">VITA INTELLIGENCE</a>
       <a href="/quick-calculation.html" class="nav-link">HIZLI HESAPLAMA</a>
@@ -18,19 +19,15 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="/contact.html" class="nav-link">İLETİŞİM</a>`;
   }
 
-  // Domain unchanged (vitavoltglobal.com). Public brand: Vita Energy with Mgyılm@z.
   document.querySelectorAll('.logo .logo-text').forEach(logo => {
     logo.innerHTML = 'VITA ENERGY<span class="logo-sub">with Mgyılm@z</span>';
   });
 
   const path = window.location.pathname;
-  const navLinks = document.querySelectorAll('.nav-link');
-  navLinks.forEach(link => {
-    const href = link.getAttribute('href') || '';
-    const target = href.split('#')[0];
+  document.querySelectorAll('.nav-link').forEach(link => {
+    const target = (link.getAttribute('href') || '').split('#')[0];
     const isActive = (target === '/' && (path === '/' || path.endsWith('/index.html'))) ||
-      (target && target !== '/' && path === target) ||
-      (href.startsWith('/vita.html#') && path === '/vita.html') || (target === '/vita-home.html' && path === '/vita-home.html');
+      (target && target !== '/' && path === target);
     if (isActive) link.classList.add('active');
   });
 
