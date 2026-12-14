@@ -16,6 +16,7 @@
     if (annualConsumption <= 0) throw new Error('Yıllık tüketim sıfırdan büyük olmalıdır.');
     if (tariff <= 0) throw new Error('Elektrik birim bedeli sıfırdan büyük olmalıdır.');
     if (share > 100) throw new Error('Öz tüketim oranı %100 değerini aşamaz.');
+    if (capex !== null && capex <= 0) throw new Error('Yatırım bedeli girildiyse sıfırdan büyük olmalıdır.');
     var selfConsumed = Math.min(annualConsumption, annualProduction * share / 100);
     var annualBill = annualConsumption * tariff;
     var annualSavings = selfConsumed * tariff;
