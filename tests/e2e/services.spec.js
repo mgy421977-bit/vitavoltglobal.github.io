@@ -74,7 +74,7 @@ test.describe('VITA homepage and enquiry flow QA', () => {
     await page.goto('/', { waitUntil: 'networkidle' });
 
     await expect(page.locator('h1')).toContainText('Enerjiden karara. Veriden yola.');
-    await expect(page.locator('a[href="/quick-calculation.html"]').first()).toBeVisible();
+    await expect(page.locator('.hero a[href="/quick-calculation.html"]')).toBeVisible();
     await expect(page.locator('a[href="/vita-energy-intelligence.html"]').first()).toBeVisible();
     await expect(page.locator('#navMenu a[href="/quick-calculation.html"]')).toHaveCount(1);
 
