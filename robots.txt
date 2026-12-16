@@ -4,6 +4,7 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /vitavolt-global-arsivi/
 Disallow: /research/
 Disallow: /research
 Disallow: /geo/research-discovery.json
@@ -13,12 +14,14 @@ Disallow: /llms/research
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /404.html
+Disallow: /vitavolt-global-arsivi/
 Disallow: /research/
 Disallow: /research
 
 User-agent: OAI-AdsBot
 Allow: /
 Disallow: /404.html
+Disallow: /vitavolt-global-arsivi/
 Disallow: /research/
 Disallow: /research
 
@@ -26,6 +29,7 @@ Disallow: /research
 User-agent: Googlebot
 Allow: /
 Disallow: /404.html
+Disallow: /vitavolt-global-arsivi/
 Disallow: /research/
 Disallow: /research
 
