@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="/vita-energy-intelligence.html" class="nav-link">VITA INTELLIGENCE</a>
       <a href="/quick-calculation.html" class="nav-link">HIZLI HESAPLAMA</a>
       <a href="/about.html" class="nav-link">HAKKIMDA</a>
-      <a href="/vitavolt-global-arsivi/" class="nav-link nav-link-archive" style="color:#38bdf8;font-size:.72rem;white-space:nowrap" title="Önceki Vitavolt Global kurumsal site sürümü">VITAVOLT GLOBAL ARŞİVİ</a>
+      <a href="/vitavolt-global-arsivi/" class="nav-link nav-link-vv" style="color:#38bdf8;font-size:.72rem;white-space:nowrap" title="Vitavolt Global kurumsal web sitesi">VITAVOLT GLOBAL</a>
       <a href="/contact.html" class="nav-link">İLETİŞİM</a>`;
   }
 

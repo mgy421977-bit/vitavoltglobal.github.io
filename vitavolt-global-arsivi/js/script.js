@@ -101,27 +101,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // Archive mode: keep the original site self-contained under its archive path.
-    const archivePrefix = '/vitavolt-global-arsivi';
-    const archivePath = (value, element) => {
+    // Site mode: keep the original site self-contained under its site path.
+    const sitePrefix = '/vitavolt-global-arsivi';
+    const sitePath = (value, element) => {
         if (!value || value.startsWith('#') || value.startsWith('//')) return value;
         if (element && element.hasAttribute('data-current-site')) return value;
         try {
             const parsed = new URL(value, window.location.origin);
             if (parsed.origin === window.location.origin) {
                 const p = parsed.pathname || '/';
-                if (p === archivePrefix || p.startsWith(archivePrefix + '/')) return value;
+                if (p === sitePrefix || p.startsWith(sitePrefix + '/')) return value;
                 if (value.startsWith('http:') || value.startsWith('https:')) {
-                    return archivePrefix + p + parsed.search + parsed.hash;
+                    return sitePrefix + p + parsed.search + parsed.hash;
                 }
-                if (p.startsWith('/')) return archivePrefix + p + parsed.search + parsed.hash;
+                if (p.startsWith('/')) return sitePrefix + p + parsed.search + parsed.hash;
             }
         } catch (e) {}
-        if (value === '/') return archivePrefix + '/';
-        if (value.startsWith('/') && !value.startsWith(archivePrefix + '/')) return archivePrefix + value;
+        if (value === '/') return sitePrefix + '/';
+        if (value.startsWith('/') && !value.startsWith(sitePrefix + '/')) return sitePrefix + value;
         return value;
     };
-    const fixArchivePaths = root => {
+    const fixSitePaths = root => {
         const selector = 'a[href], area[href], img[src], source[src], link[href], script[src], form[action], iframe[src], video[poster], audio[src], object[data], [data-src], [data-href]';
         const nodes = [];
         if (root && root.matches && root.matches(selector)) nodes.push(root);
@@ -130,29 +130,29 @@ document.addEventListener('DOMContentLoaded', () => {
             ['href','src','action','poster','data','data-src','data-href'].forEach(attr => {
                 if (!el.hasAttribute(attr)) return;
                 const value = el.getAttribute(attr);
-                const next = archivePath(value, el);
+                const next = sitePath(value, el);
                 if (next !== value) el.setAttribute(attr, next);
             });
         });
         if (root && root.querySelectorAll) {
             root.querySelectorAll('[style]').forEach(el => {
-                el.style.cssText = el.style.cssText.replace(/url\((\s*['"]?)\/(?!\/)/g, 'url($1' + archivePrefix + '/');
+                el.style.cssText = el.style.cssText.replace(/url\((\s*['"]?)\/(?!\/)/g, 'url($1' + sitePrefix + '/');
             });
         }
     };
-    fixArchivePaths(document);
-    const archiveNotice = document.createElement('div');
-    archiveNotice.className = 'vv-legacy-archive-notice';
-    archiveNotice.innerHTML = '<strong>VITAVOLT GLOBAL · ORİJİNAL SİTE ARŞİVİ</strong><span>Kaynak sürümü: 20 Kasım 2026</span><a data-current-site="true" href="https://vitavoltglobal.com/">Güncel siteye dön ↗</a>';
-    archiveNotice.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px clamp(14px,3vw,30px);background:#061421;border-bottom:1px solid rgba(56,189,248,.28);color:#dbe7ef;font:12px/1.45 Inter,Arial,sans-serif;position:relative;z-index:1500;';
-    archiveNotice.querySelector('a').style.cssText = 'color:#38bdf8;font-weight:700;text-decoration:none;white-space:nowrap;';
-    document.body.insertBefore(archiveNotice, document.body.firstChild);
-    const archiveObserver = new MutationObserver(records => {
+    fixSitePaths(document);
+    const siteNotice = document.createElement('div');
+    siteNotice.className = 'vv-legacy-site-notice';
+    siteNotice.innerHTML = '<strong>VITAVOLT GLOBAL</strong><span>Kurumsal web sitemize hoş geldiniz.</span><a data-current-site="true" href="https://vitavoltglobal.com/">Ana sayfaya dön ↗</a>';
+    siteNotice.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px clamp(14px,3vw,30px);background:#061421;border-bottom:1px solid rgba(56,189,248,.28);color:#dbe7ef;font:12px/1.45 Inter,Arial,sans-serif;position:relative;z-index:1500;';
+    siteNotice.querySelector('a').style.cssText = 'color:#38bdf8;font-weight:700;text-decoration:none;white-space:nowrap;';
+    document.body.insertBefore(siteNotice, document.body.firstChild);
+    const siteObserver = new MutationObserver(records => {
         records.forEach(record => record.addedNodes.forEach(node => {
-            if (node.nodeType === 1) fixArchivePaths(node);
+            if (node.nodeType === 1) fixSitePaths(node);
         }));
     });
-    archiveObserver.observe(document.body, { childList: true, subtree: true });
+    siteObserver.observe(document.body, { childList: true, subtree: true });
 
     const navLinks = document.querySelectorAll('.nav-link');
     const path = window.location.pathname.replace(/^\/vitavolt-global-arsivi/, '') || '/';
