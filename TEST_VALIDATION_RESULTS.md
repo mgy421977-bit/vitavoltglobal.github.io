@@ -30,7 +30,7 @@ Yerel `npx playwright test`, 12 passed, 0 failed, 14.0s:
 11. mobile navigation opens and closes
 12. public routes respond successfully
 
-GitHub Actions sonucu PR açıldıktan sonra ayrıca yazılır. Yerel koşu FIXED. Uzak koşu, bu dosya yazılırken henüz kapanmamış olabilir.
+GitHub Actions, PR #26, run 51572432399: Chromium responsive QA pass, 35s. Yerel 12/12 ile aynı. `main` hâlâ eski testi taşır.
 
 ## Energy demonstrator — FIXED, ayrı dal
 
@@ -55,7 +55,7 @@ Dalda yalnız `split(/\r?\n/)`. CSV aynı. Koşu:
 
 Sınıf: FIXED bu dalda. `main` üzerinde UNRESOLVED, merge yok.
 
-Bu PR’nin Playwright kontrolü, homepage beklentisi bu dalda eski olduğu için kırmızı kalabilir. Bu, CSV düzeltmesinin başarısızlığı değildir.
+PR #27 Playwright, run 51572436550: fail. Beklenen `Enerjiden karara`, gelen `Enerjiden Veriye. Veriden Değere.` Node testi bu dalda geçti. Tarayıcı hatası CSV değişikliğinden değil.
 
 ## VITA Engine fiyat testi — REQUIRES HUMAN APPROVAL, commit yok
 

@@ -10,8 +10,8 @@ Tarih: 2026-12-24. `main` değiştirilmedi. PR #25 merge edilmedi. Yeni özellik
 | Sekiz silmenin orijinal listeyle sınırlı olması | VERIFIED |
 | Taksonomi kitabı, PR kopyası, 137 faaliyet / 16 sektör / 56 formül | VERIFIED |
 | `main` ve canlı public xlsx, 252 bayt | UNRESOLVED |
-| Playwright H1 | FIXED ayrı dalda, PR #26. `main` üzerinde UNRESOLVED |
-| Energy demonstrator satır sonu | FIXED ayrı dalda, PR #27. `main` üzerinde UNRESOLVED |
+| Playwright H1 | FIXED ayrı dalda, PR #26, Actions pass (run 51572432399). `main` üzerinde UNRESOLVED |
+| Energy demonstrator satır sonu | FIXED ayrı dalda, PR #27 (Node). O PR’nin Playwright’i eski H1 yüzünden fail (run 51572436550) |
 | VITA fiyat beklentisi 9612.26 | VERIFIED hesap. Commit yok. REQUIRES HUMAN APPROVAL |
 | ANNE `INPUTS_ONLY`, testin `proposal.scenarios` beklentisi | UNRESOLVED. REQUIRES HUMAN APPROVAL. Üretim kodu değişmedi |
 | Üç VITA dosyası | VERIFIED korunuyor. Bağlantı riski UNRESOLVED, silinmedi |
