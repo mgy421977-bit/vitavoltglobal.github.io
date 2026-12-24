@@ -103,7 +103,7 @@ test.describe('VITA website entry points', () => {
 
   test('homepage and Intelligence page link to Quick Calculation', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.locator('h1')).toContainText('Enerjiden karara');
+    await expect(page.locator('h1')).toContainText('Enerjiden Veriye. Veriden Değere.');
     await expect(page.locator('a[href="/quick-calculation.html"]').first()).toBeVisible();
 
     await page.goto('/vita-energy-intelligence.html', { waitUntil: 'networkidle' });
