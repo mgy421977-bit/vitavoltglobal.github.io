@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 const file = path.join(__dirname, '../data/simulated/vita-anne-izmir-7d-15min.csv');
-const raw = fs.readFileSync(file, 'utf8').trim().split(/\\r?\\n/);
+const raw = fs.readFileSync(file, 'utf8').trim().split(/\r?\n/);
 const header = raw.shift().split(',');
 const ix = Object.fromEntries(header.map((x,i)=>[x,i]));
 const rows = raw.map(line => line.split(',').map((v,i)=>i===0?v:Number(v)));
