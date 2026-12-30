@@ -70,9 +70,12 @@
     e.preventDefault();
     var name=(form.querySelector('[name=name]')||{}).value||'';
     window.VitavoltForms.submitForm(form,{
-      statusEl:document.getElementById('form-status'),
-      subject:'Vitavolt Investment & Strategic Partnership',
+      statusElement:document.getElementById('form-status'),
+      subject:'Vitavolt Research — Investment & Strategic Partnership',
+      source:'vitavolt-research',
+      formType:'research-investor-partnership-inquiry',
       autoresponse:window.VitavoltForms.buildInvestorAutoresponse(name),
+      successMessage:'Thank you. Your inquiry has been received and our team will review it.'
     });
   });
 })();
