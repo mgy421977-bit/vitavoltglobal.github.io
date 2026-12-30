@@ -137,3 +137,50 @@ test.describe('VITA website entry points', () => {
     }
   });
 });
+
+
+test.describe('Shared lead form routing', () => {
+  const endpoint = 'https://formsubmit.co/ajax/info@vitavoltglobal.com';
+
+  test('VITA Energy customer form sends through shared handler with source metadata', async ({ page }) => {
+    let submitted = null;
+    await page.route(endpoint, async route => {
+      submitted = route.request().postDataJSON();
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: 'true' }) });
+    });
+
+    await page.goto('/contact.html', { waitUntil: 'networkidle' });
+    await page.locator('#ticari-talep [name="name"]').fill('QA Synthetic Energy Contact');
+    await page.locator('#ticari-talep [name="email"]').fill('qa-synthetic@example.invalid');
+    await page.locator('#ticari-talep [name="service"]').selectOption({ label: 'VITA ENERGY CHECK' });
+    await page.locator('#ticari-talep [name="message"]').fill('Automated QA only; no real customer inquiry.');
+    await page.locator('#ticari-talep button[type="submit"]').click();
+
+    await expect(page.locator('#contact-form-status')).toContainText('Talebiniz alındı');
+    expect(submitted?._source).toBe('vita-energy');
+    expect(submitted?._form_type).toBe('commercial-customer-inquiry');
+    expect(submitted?._page).toContain('/contact.html');
+    expect(submitted?.email).toBe('qa-synthetic@example.invalid');
+  });
+
+  test('VITA Research investor form sends through shared handler with source metadata', async ({ page }) => {
+    let submitted = null;
+    await page.route(endpoint, async route => {
+      submitted = route.request().postDataJSON();
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: 'true' }) });
+    });
+
+    await page.goto('/investment/', { waitUntil: 'networkidle' });
+    await page.locator('#investor-form [name="name"]').fill('QA Synthetic Research Contact');
+    await page.locator('#investor-form [name="email"]').fill('qa-research@example.invalid');
+    await page.locator('#investor-form [name="message"]').fill('Automated QA only; no real investor inquiry.');
+    await page.locator('#investor-form [name="consent"]').check();
+    await page.locator('#investor-form button[type="submit"]').click();
+
+    await expect(page.locator('#form-status')).toContainText('Thank you');
+    expect(submitted?._source).toBe('vitavolt-research');
+    expect(submitted?._form_type).toBe('research-investor-partnership-inquiry');
+    expect(submitted?._page).toContain('/investment/');
+    expect(submitted?.email).toBe('qa-research@example.invalid');
+  });
+});
