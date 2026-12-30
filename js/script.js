@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     navMenu.innerHTML = `
       <a href="/" class="nav-link">ANA SAYFA</a>
       <a href="/vita.html" class="nav-link">VITA HİZMETLERİ</a>
+      <a href="/danismanlik.html" class="nav-link">DANIŞMANLIK</a>
       <a href="/services.html" class="nav-link">DANIŞMANLIK PAKETLERİ</a>
       <a href="/vita-home.html" class="nav-link">VITA HOME</a>
       <a href="/vita-energy-intelligence.html" class="nav-link">VITA INTELLIGENCE</a>
