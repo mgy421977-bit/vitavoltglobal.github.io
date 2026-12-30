@@ -30,23 +30,26 @@
 <p style="margin-top:2rem;color:#64748b;font-size:.85rem">Gönderdiğiniz bilgiler yalnızca talebinizi değerlendirmek ve sizinle iletişim kurmak amacıyla kullanılır.</p>
 </div></section></main>
 <footer class="footer"><div class="container"><p style="color:#64748b;font-size:.85rem;text-align:center">© Vita Energy with Mgyılm@z · İzmir</p></div></footer>
+<script src="/js/forms.js"></script>
 <script src="/js/script.js?v=20261214-consulting" defer></script>
 <script>
 (function(){
   var form=document.getElementById('ticari-talep');
-  if(!form) return;
+  if(!form || !window.VitavoltForms) return;
   var params=new URLSearchParams(window.location.search);
   var selected=params.get('service');
   var select=document.getElementById('service-select');
   if(selected && select){ for(var i=0;i<select.options.length;i++){ if(select.options[i].text===selected){select.selectedIndex=i;break;} } }
   form.addEventListener('submit', function(e){
-    e.preventDefault();var status=document.getElementById('contact-form-status');var btn=form.querySelector('[type=submit]');
-    if(btn) btn.disabled=true;if(status) status.textContent='Gönderiliyor…';
-    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
-      .then(function(r){if(!r.ok) throw new Error('request_failed');return r.json();})
-      .then(function(){if(status) status.textContent='Talebiniz alındı. Uygun çalışma kapsamı için sizinle iletişime geçeceğiz.';form.reset();})
-      .catch(function(){if(status) status.textContent='Talep gönderilemedi. Lütfen info@vitavoltglobal.com adresine e-posta gönderin.';})
-      .finally(function(){if(btn) btn.disabled=false;});
+    e.preventDefault();
+    window.VitavoltForms.submitForm(form,{
+      statusElement:document.getElementById('contact-form-status'),
+      subject:'VITA ENERGY — Danışmanlık Görüşme Talebi',
+      source:'vita-energy',
+      formType:'commercial-customer-inquiry',
+      successMessage:'Talebiniz alındı. Uygun çalışma kapsamı için sizinle iletişime geçeceğiz.',
+      autoresponse:window.VitavoltForms.buildAutoresponse((form.querySelector('[name="name"]')||{}).value||'')
+    });
   });
 })();
 </script></body></html>
